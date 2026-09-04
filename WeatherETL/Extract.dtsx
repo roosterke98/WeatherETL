@@ -1,0 +1,2779 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/18/2026 11:54:25 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="2025-06-N136"
+  DTS:CreatorName="REGENS0\gyurib"
+  DTS:DTSID="{00B2E6F1-9A09-4448-9E76-1332DBB35B4C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1038"
+  DTS:ObjectName="Extract"
+  DTS:PackageType="5"
+  DTS:VersionBuild="24"
+  DTS:VersionGUID="{C4DE3370-9A5A-4109-B583-F33AEEE4F30E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[2025-06-N136\SQLEXPRESS.Weather]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4F1AB272-B12E-4814-AE3E-93FC2F5F81F4}"
+      DTS:ObjectName="2025-06-N136\SQLEXPRESS.Weather">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=2025-06-N136\SQLEXPRESS;Initial Catalog=Weather;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{4F1AB272-B12E-4814-AE3E-93FC2F5F81F4}2025-06-N136\SQLEXPRESS.Weather;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[HTTP Connection Manager]"
+      DTS:CreationName="HTTP"
+      DTS:DTSID="{23110097-0C14-4FC9-8392-345352FE71E8}"
+      DTS:ObjectName="HTTP Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="https://archive-api.open-meteo.com/v1/archive">
+          <DTS:HttpConnection
+            DTS:ServerURL="https://archive-api.open-meteo.com/v1/archive">
+            <DTS:Property
+              DTS:Name="ServerPassword"
+              Sensitive="1"
+              Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAZd+/YAB3AkmHoTdy+T3/igAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAADFDOv4EnHIbYHKUDb8ek6d+aluMihuR/F1Pyk3aqoQ7wAAAAAOgAAAAAIAACAAAACmrMvr86Zc0BSkkVXv3Is4VRp/jZj1f1ZYoQaqIOiENxAAAABRqTSBoNHs3sKMnl7LmjCMQAAAADi2g7qYLiyxxHEhsjksc33TeIgELXAWfh3+wEUnD1XleYary+1UcwesFE+lMuA+N3pNwHeiYSNZja0Ni7wYMyE</DTS:Property>
+            <DTS:Property
+              DTS:Name="ProxyPassword"
+              Sensitive="1"
+              Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAZd+/YAB3AkmHoTdy+T3/igAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAABgFc3bXJkyQH2HxKD8RsgbvAsY5Kn1PqW9757K6uJtHgAAAAAOgAAAAAIAACAAAADWtHGXQ+OSur5HzxA9/vFceBXGrrZgWeMccH55evD/fRAAAAAJzsVTY9FWgwxZWODbYA/mQAAAAHljrQpcmHn6MhJLznPDYhcsYOWpr90P9eMShp4REJ+9eS+5M0lfZIlkMDUgSCYQ9gcNy3ghUCxUIR6zQ/yCQ8g</DTS:Property>
+          </DTS:HttpConnection>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{112E5EC3-C66A-4AB3-8BCA-4514964FB3F8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task\Copy Column"
+              componentClassID="Microsoft.CopyMap"
+              contactInfo="Copy Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Copies input columns to new columns in the transformation output. For example, create a copy of the 'address' column so that it can be cleaned by subsequent transformations and leave the original column in place for auditing."
+              name="Copy Column">
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\Copy Column.Inputs[Copy Column Input]"
+                  name="Copy Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\Copy Column.Inputs[Copy Column Input].Columns[WindSpeed]"
+                      cachedDataType="r4"
+                      cachedName="WindSpeed"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[WindSpeed]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Copy Column.Inputs[Copy Column Input].Columns[Longitude]"
+                      cachedDataType="r4"
+                      cachedName="Longitude"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Longitude]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Copy Column.Inputs[Copy Column Input].Columns[MeasurementTime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="MeasurementTime"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[MeasurementTime]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\Copy Column.Inputs[Copy Column Input].Columns[Latitude]"
+                      cachedDataType="r4"
+                      cachedName="Latitude"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Latitude]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output]"
+                  name="Copy Column Output"
+                  synchronousInputId="Package\Data Flow Task\Copy Column.Inputs[Copy Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output].Columns[WindSpeed]"
+                      dataType="r4"
+                      lineageId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output].Columns[WindSpeed]"
+                      name="WindSpeed">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the column to copy."
+                          name="copyColumnId">#{Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[WindSpeed]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output].Columns[Longitude]"
+                      dataType="r4"
+                      lineageId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output].Columns[Longitude]"
+                      name="Longitude">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the column to copy."
+                          name="copyColumnId">#{Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Longitude]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output].Columns[MeasurementTime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output].Columns[MeasurementTime]"
+                      name="MeasurementTime">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the column to copy."
+                          name="copyColumnId">#{Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[MeasurementTime]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output].Columns[Latitude]"
+                      dataType="r4"
+                      lineageId="Package\Data Flow Task\Copy Column.Outputs[Copy Column Output].Columns[Latitude]"
+                      name="Latitude">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the column to copy."
+                          name="copyColumnId">#{Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Latitude]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\GetOpenMeteoData"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum.;Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;14"
+              description="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum."
+              name="GetOpenMeteoData"
+              version="14">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Stores the source code of the component"
+                  isArray="true"
+                  name="SourceCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="30">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[ComponentWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services component wrapper
+*  This module defines the base class for your component
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+
+public class UserComponent: ScriptComponent
+{
+    public Connections Connections;
+    public Variables Variables;
+    public UserComponent()
+    {
+        Connections = new Connections(this);
+        Variables = new Variables(this);
+    }
+
+    public Output0Buffer Output0Buffer;
+
+    public virtual void FinishOutputs()
+    {
+    }
+
+    private void MarkOutputsFinished()
+    {
+
+        if (null != Output0Buffer)
+        {
+            Output0Buffer.SetEndOfRowset();
+            Output0Buffer = null;
+        }
+
+    }
+
+    public override void PrimeOutput(int Outputs, int[] OutputIDs, PipelineBuffer[] Buffers, OutputNameMap OutputMap)
+    {
+       for(int Idx = 0; Idx < Outputs; Idx++)
+       {
+            if(OutputIDs[Idx] == GetOutputID(OutputMap, @"Output 0"))
+            {
+                Output0Buffer = new Output0Buffer(Buffers[Idx], GetColumnIndexes(OutputIDs[Idx]), OutputMap);
+            }
+        }
+
+        CreateNewOutputRows();
+
+        FinishOutputs();
+        MarkOutputsFinished();
+
+    }
+
+    public virtual void CreateNewOutputRows()
+    {
+    }
+
+}
+
+public class Connections
+{
+    ScriptComponent ParentComponent;
+
+    public Connections(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+}
+
+public class Variables
+{
+    ScriptComponent ParentComponent;
+
+    public Variables(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+    public DateTime pEndDate
+    {
+        get
+        {
+            return (DateTime)(ParentComponent.ReadOnlyVariables["p_EndDate"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String pLatitude
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["p_Latitude"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public String pLongitude
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["p_Longitude"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+    public DateTime pStartDate
+    {
+        get
+        {
+            return (DateTime)(ParentComponent.ReadOnlyVariables["p_StartDate"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.resx]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[main.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[#region Help:  Introduction to the Script Component
+/* The Script Component allows you to perform virtually any operation that can be accomplished in
+ * a .Net application within the context of an Integration Services data flow.
+ *
+ * Expand the other regions which have "Help" prefixes for examples of specific ways to use
+ * Integration Services features within this script component. */
+#endregion
+
+#region Namespaces
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Net.Http;
+using System.Web.Script.Serialization;
+#endregion
+
+/// <summary>
+/// This is the class to which to add your code.  Do not change the name, attributes, or parent
+/// of this class.
+/// </summary>
+[Microsoft.SqlServer.Dts.Pipeline.SSISScriptComponentEntryPointAttribute]
+public class ScriptMain : UserComponent
+{
+    #region Help:  Using Integration Services variables and parameters
+    /* To use a variable in this script, first ensure that the variable has been added to
+     * either the list contained in the ReadOnlyVariables property or the list contained in
+     * the ReadWriteVariables property of this script component, according to whether or not your
+     * code needs to write into the variable.  To do so, save this script, close this instance of
+     * Visual Studio, and update the ReadOnlyVariables and ReadWriteVariables properties in the
+     * Script Transformation Editor window.
+     * To use a parameter in this script, follow the same steps. Parameters are always read-only.
+     *
+     * Example of reading from a variable or parameter:
+     *  DateTime startTime = Variables.MyStartTime;
+     *
+     * Example of writing to a variable:
+     *  Variables.myStringVariable = "new value";
+     */
+    #endregion
+
+    #region Help:  Using Integration Services Connnection Managers
+    /* Some types of connection managers can be used in this script component.  See the help topic
+     * "Working with Connection Managers Programatically" for details.
+     *
+     * To use a connection manager in this script, first ensure that the connection manager has
+     * been added to either the list of connection managers on the Connection Managers page of the
+     * script component editor.  To add the connection manager, save this script, close this instance of
+     * Visual Studio, and add the Connection Manager to the list.
+     *
+     * If the component needs to hold a connection open while processing rows, override the
+     * AcquireConnections and ReleaseConnections methods.
+     * 
+     * Example of using an ADO.Net connection manager to acquire a SqlConnection:
+     *  object rawConnection = Connections.SalesDB.AcquireConnection(transaction);
+     *  SqlConnection salesDBConn = (SqlConnection)rawConnection;
+     *
+     * Example of using a File connection manager to acquire a file path:
+     *  object rawConnection = Connections.Prices_zip.AcquireConnection(transaction);
+     *  string filePath = (string)rawConnection;
+     *
+     * Example of releasing a connection manager:
+     *  Connections.SalesDB.ReleaseConnection(rawConnection);
+     */
+    #endregion
+
+    #region Help:  Firing Integration Services Events
+    /* This script component can fire events.
+     *
+     * Example of firing an error event:
+     *  ComponentMetaData.FireError(10, "Process Values", "Bad value", "", 0, out cancel);
+     *
+     * Example of firing an information event:
+     *  ComponentMetaData.FireInformation(10, "Process Values", "Processing has started", "", 0, fireAgain);
+     *
+     * Example of firing a warning event:
+     *  ComponentMetaData.FireWarning(10, "Process Values", "No rows were received", "", 0);
+     */
+    #endregion
+
+    /// <summary>
+    /// This method is called once, before rows begin to be processed in the data flow.
+    ///
+    /// You can remove this method if you don't need to do anything here.
+    /// </summary>
+    public override void PreExecute()
+    {
+        base.PreExecute();
+        /*
+         * Add your code here
+         */
+    }
+
+    /// <summary>
+    /// This method is called after all the rows have passed through this component.
+    ///
+    /// You can delete this method if you don't need to do anything here.
+    /// </summary>
+    public override void PostExecute()
+    {
+        base.PostExecute();
+        /*
+         * Add your code here
+         */
+    }
+
+    public override void CreateNewOutputRows()
+    {
+        try
+        {
+            // 1. KÖTELEZŐ: TLS 1.2 bekapcsolása a modern HTTPS hívásokhoz SSIS-ben!
+            System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12;
+
+            // Változók beolvasása (biztosítsd, hogy tizedespont legyen a vessző helyett)
+            string lat = Variables.pLatitude.ToString().Replace(",", ".");
+            string lon = Variables.pLongitude.ToString().Replace(",", ".");
+            string startDate = Variables.pStartDate.ToString("yyyy-MM-dd");
+            string endDate = Variables.pEndDate.ToString("yyyy-MM-dd");
+
+            // API URL összeállítása
+            string url = $"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&start_date={startDate}&end_date={endDate}&hourly=temperature_2m,wind_speed_10m";
+
+            // Segítség hibakereséshez: Kiírjuk az URL-t az SSIS Progress/Execution Results fülre
+            bool infoCancel = false;
+            ComponentMetaData.FireInformation(0, "OpenMeteoScript", "API Hívás URL: " + url, "", 0, ref infoCancel);
+
+            using (HttpClient client = new HttpClient())
+            {
+                // A .GetAwaiter().GetResult() használata a .Result helyett azért jobb, 
+                // mert ha hiba van, nem "AggregateException"-t dob, hanem a valódi hibát!
+                HttpResponseMessage response = client.GetAsync(url).GetAwaiter().GetResult();
+
+                // Ha nem 200 OK a válasz, itt elszáll a megfelelő API hibaüzenettel
+                response.EnsureSuccessStatusCode();
+
+                string jsonResponse = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+
+                // JSON Deszerializálása
+                System.Web.Script.Serialization.JavaScriptSerializer serializer = new System.Web.Script.Serialization.JavaScriptSerializer();
+                serializer.MaxJsonLength = Int32.MaxValue;
+
+                var jsonDict = serializer.Deserialize<Dictionary<string, object>>(jsonResponse);
+                var hourlyData = (Dictionary<string, object>)jsonDict["hourly"];
+
+                var times = (System.Collections.ArrayList)hourlyData["time"];
+                var temperatures = (System.Collections.ArrayList)hourlyData["temperature_2m"];
+                var windSpeeds = (System.Collections.ArrayList)hourlyData["wind_speed_10m"];
+
+                // Adatok betöltése
+                for (int i = 0; i < times.Count; i++)
+                {
+                    Output0Buffer.AddRow();
+
+                    // Az Open-Meteo időformátuma: "2023-08-01T00:00" - Ezt a Convert.ToDateTime megérti
+                    Output0Buffer.MeasurementTime = Convert.ToDateTime(times[i]);
+                    Output0Buffer.Latitude = Convert.ToSingle(lat, System.Globalization.CultureInfo.InvariantCulture);
+                    Output0Buffer.Longitude = Convert.ToSingle(lon, System.Globalization.CultureInfo.InvariantCulture);
+
+                    if (temperatures[i] != null)
+                        Output0Buffer.Temperature = Convert.ToSingle(temperatures[i]);
+                    else
+                        Output0Buffer.Temperature_IsNull = true;
+
+                    if (windSpeeds[i] != null)
+                        Output0Buffer.WindSpeed = Convert.ToSingle(windSpeeds[i]);
+                    else
+                        Output0Buffer.WindSpeed_IsNull = true;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // Kibontjuk a belső hibát, ha van (AggregateException elkerülése)
+            string realError = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+
+            bool pbCancel = false;
+            ComponentMetaData.FireError(0, "OpenMeteoScript", "API Hiba részletei: " + realError, "", 0, out pbCancel);
+        }
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[BufferWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services buffer wrappers
+*  This module defines classes for accessing data flow buffers
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+
+public class Output0Buffer: ScriptBuffer
+
+{
+    public Output0Buffer(PipelineBuffer Buffer, int[] BufferColumnIndexes, OutputNameMap OutputMap)
+        : base(Buffer, BufferColumnIndexes, OutputMap)
+    {
+    }
+
+    public Single WindSpeed
+    {
+        set
+        {
+            this[0] = value;
+        }
+    }
+    public bool WindSpeed_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(0);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public DateTime MeasurementTime
+    {
+        set
+        {
+            this[1] = value;
+        }
+    }
+    public bool MeasurementTime_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(1);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public Single Longitude
+    {
+        set
+        {
+            this[2] = value;
+        }
+    }
+    public bool Longitude_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(2);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public Single Latitude
+    {
+        set
+        {
+            this[3] = value;
+        }
+    }
+    public bool Latitude_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(3);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public Single Temperature
+    {
+        set
+        {
+            this[4] = value;
+        }
+    }
+    public bool Temperature_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(4);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    new public void AddRow()
+    {
+        base.AddRow();
+    }
+
+    new public void SetEndOfRowset()
+    {
+        base.SetEndOfRowset();
+    }
+
+    new public bool EndOfRowset()
+    {
+        return base.EndOfRowset();
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_52b20d3423a540739d7e9a43a8201c1f.Properties.Settings.get_Default():SC_52b20d3423a540739d7e9a43a8201c1f.Properties.Sett" +
+    "ings")]
+
+namespace SC_52b20d3423a540739d7e9a43a8201c1f.Properties {
+    
+    
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
+        
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+        
+        public static Settings Default {
+            get {
+                return defaultInstance;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_52b20d3423a540739d7e9a43a8201c1f.csproj]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{807BAE93-72BE-40D2-BED1-D40B763353EF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SC_52b20d3423a540739d7e9a43a8201c1f</RootNamespace>
+    <AssemblyName>SC_52b20d3423a540739d7e9a43a8201c1f</AssemblyName>
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.TxScript, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSRuntimeWrap, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSPipelineWrap, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.PipelineHost, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Compile Include="main.cs" />
+    <Compile Include="BufferWrapper.cs" />
+    <Compile Include="ComponentWrapper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- This section defines VSTA properties that describe the host-changable project properties. -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="cs" TemplatesPath="" />
+        <Host Name="ScriptComponent" IconIndex="0" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_SC170</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Project]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF16LE]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="4.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:CodeName>SC_52b20d3423a540739d7e9a43a8201c1f</msb:CodeName>
+    <msb:Language>msBuild</msb:Language>
+    <msb:DisplayName>SC_52b20d3423a540739d7e9a43a8201c1f</msb:DisplayName>
+    <msb:ProjectId>{7CBF9D9C-C21B-4079-B306-49002596CB81}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="SC_52b20d3423a540739d7e9a43a8201c1f.csproj" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="main.cs" />
+    <msb:File Include="BufferWrapper.cs" />
+    <msb:File Include="ComponentWrapper.cs" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\AssemblyInfo.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("SC_52b20d3423a540739d7e9a43a8201c1f")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("SC_52b20d3423a540739d7e9a43a8201c1f")]
+[assembly: AssemblyCopyright("Copyright @  2026")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.0.0")]
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.settings]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_52b20d3423a540739d7e9a43a8201c1f.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_52b20d3423a540739d7e9a43a8201c1f.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_52b20d3423a540739d7e9a43a8201c1f.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace SC_52b20d3423a540739d7e9a43a8201c1f.Properties {
+    
+    
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources {
+        
+        private static global::System.Resources.ResourceManager resourceMan;
+        
+        private static global::System.Globalization.CultureInfo resourceCulture;
+        
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources() {
+        }
+        
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager {
+            get {
+                if ((resourceMan == null)) {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SC_52b20d3423a540739d7e9a43a8201c1f.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+        
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture {
+            get {
+                return resourceCulture;
+            }
+            set {
+                resourceCulture = value;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Stores the binary representation of the component"
+                  isArray="true"
+                  name="BinaryCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="2">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_52b20d3423a540739d7e9a43a8201c1f.dll]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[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
+QwkGAAEAVCMAAAAAhhjBBwYAAQBcIwAAAACGGMEHAQEBAGcjAAAAAIYI3wCXAQQAdiMAAAAAhggT
+BZwBBQCNIwAAAACGCM0BoQEGAJwjAAAAAIYIUQWcAQcAsyMAAAAAhggxAZcBCADCIwAAAACGCCgF
+nAEJANkjAAAAAIYITgGXAQoA6CMAAAAAhgg9BZwBCwD/IwAAAACGCBcClwEMAA4kAAAAAIYIbAWc
+AQ0AJSQAAAAAhgCQCgYADgAtJAAAAACGAHAJBgAOADUkAAAAAIYAcwkRAQ4APSQAAAAAhhjBBwYA
+DgBdJAAAAADGATUJBgAOAF8kAAAAAIEA7QAGAA4AfCQAAAAAxgBACqcBDgBdJAAAAADGAUMJBgAS
+ANEkAAAAAIYYwQezARIA4CQAAAAAhhjBB7MBEwDvJAAAAACGCIQCuQEUABUlAAAAAIYIWwFGABQA
+OyUAAAAAhgg/AUYAFABhJQAAAACGCJECuQEUAIclAAAAAIMYwQcGABQAjyUAAAAAkwgeB74BFAC7
+JQAAAACTCCcC5gAUAMIlAAAAAJMIMwLDARQAyiUAAAAAlgh/CckBFQDRJQAAAACGGMEHBgAVANkl
+AAAAAJEYxwfOARUAAAABABcHAAACALMIAAADAIMGAAABAGoEAAABAGoEAAABAGoEAAABAGoEAAAB
+AGoEAAABAGoEAAABAGoEAAABAGoEAAABAGoEAAABAGoEAAABADsJAAACAM4HAAADAC0JAAAEAIMG
+AAABAMQJAAABAMQJAAABAGoECQDBBwEAEQDBBwYAGQDBBwoAKQDBBxAAMQDBBxAAOQDBBxAAQQDB
+BxAASQDBBxAAUQDBBxAAWQDBBxAAYQDBBxAAaQDBBwYAyQDBBwYA6QDBBxUA+QDBBwYAuQBTBAYA
+uQBeBAYAAQGLBT8AwQC6BEYAEQEBAUoAcQC6BFAAEQFXCVUAuQCKAFsAEQFXCWEAGQHQBWcAeQDB
+BwYAeQDWAHIADACXB4UAFACLCZUAkQAZAZoAkQDOCZ8AKQHEAKUAHACXB4UAJACLCZUAMQHBBwYA
+MQHDBAEAMQFwBLsALACgBdQAgQCgBdsAQQHCAeAA2QBPAuYAQQG5AesAQQG5AfMAgQDmCfgAUQF8
+AgYAmQBWBvwAmQBpAUYAGQG3B2cAoQDBBwEBoQCpBQsBoQCDBQEAYQHBBxAAoQCQCgYAoQBwCQYA
+oQBzCREBuQDBBwYAuQB+ABkBuQDHCCABwQDBBwYAuQCdCCYBaQGgBSwBuQB7CjMBcQFMCjkBiQGn
+AUABiQGXCkkB0QDBB08B8QDBBwYALgALAPIBLgATAPsBLgAbABoCLgAjACMCLgArAEwCLgAzAEwC
+LgA7AEwCLgBDACMCLgBLAFICLgBTAEwCLgBbAGkCQwBjALMC4wBrALMCAQF7ALMC6QFzABoCCQJz
+ABoCGwAVAQMAAQAGAAsABwAPAAgAEQAAAOMA0gEAABcF1gEAANEB2gEAAFUF1gEAAEQB0gEAACwF
+1gEAAGAB0gEAAEEF1gEAABsC0gEAAHAF1gEAAIgC2gEAAF8B3wEAAEMB3wEAAJUC2gEAACIH4wEA
+AFwC6AEAAIMJ7QEBAAYAAwABAAcABQABAAgABwABAAkACQABAAoACwABAAsADQABAAwADwABAA0A
+EQABAA4AEwABAA8AFQACABoAFwACABsAGQACABwAGwACAB0AHQACAB8AHwACACAAIQABACEAIQAC
+ACIAIwB9AI4ArgC1AMwABIAAAAEAAAAAAAAAAAAAAAAAfAQAAAQAAAAAAAAAAAAAAFcBoAAAAAAA
+EQAAAAAAAAAAAAAAYAHwCQAAAAAEAAAAAAAAAAAAAABpAdQGAAAAABEAAAAAAAAAAAAAAGABHwoA
+AAAABAAAAAAAAAAAAAAAVwGyBQAAAAARAAAAAAAAAAAAAABgAbAGAAAAAAQAAAAAAAAAAAAAAHIB
++AgAAAAAEQAAAAAAAAAAAAAAYAGNBgAAAAAAAAAAAQAAABwIAABLAMIAAAAAAABJRFRTQ29tcG9u
+ZW50TWV0YURhdGExMDAASURUU1ZhcmlhYmxlMTAwAElEVFNWYXJpYWJsZXMxMDAASURUU0V2YWx1
+YXRvckNvbnRleHQxMDAAVGFza2AxAFRhc2tBd2FpdGVyYDEARGljdGlvbmFyeWAyADxNb2R1bGU+
+AEdldE91dHB1dElEAGdldF9Db21wb25lbnRNZXRhRGF0YQBtc2NvcmxpYgBTeXN0ZW0uQ29sbGVj
+dGlvbnMuR2VuZXJpYwBSZWFkQXNTdHJpbmdBc3luYwBHZXRBc3luYwBzZXRfV2luZFNwZWVkAE1h
+cmtPdXRwdXRzRmluaXNoZWQAUmVwbGFjZQBkZWZhdWx0SW5zdGFuY2UARW5zdXJlU3VjY2Vzc1N0
+YXR1c0NvZGUAc2V0X0xvbmdpdHVkZQBnZXRfcExvbmdpdHVkZQBzZXRfTGF0aXR1ZGUAZ2V0X3BM
+YXRpdHVkZQBnZXRfTWVzc2FnZQBIdHRwUmVzcG9uc2VNZXNzYWdlAElEaXNwb3NhYmxlAFJ1bnRp
+bWVUeXBlSGFuZGxlAEdldFR5cGVGcm9tSGFuZGxlAFRvU2luZ2xlAFRvRGF0ZVRpbWUAc2V0X01l
+YXN1cmVtZW50VGltZQBNaWNyb3NvZnQuU3FsU2VydmVyLkR0cy5QaXBlbGluZQBTZWN1cml0eVBy
+b3RvY29sVHlwZQBzZXRfVGVtcGVyYXR1cmUAZ2V0X0N1bHR1cmUAc2V0X0N1bHR1cmUAcmVzb3Vy
+Y2VDdWx0dXJlAGdldF9JbnZhcmlhbnRDdWx0dXJlAEFwcGxpY2F0aW9uU2V0dGluZ3NCYXNlAERp
+c3Bvc2UAZ2V0X3BFbmREYXRlAGdldF9wU3RhcnREYXRlAEVkaXRvckJyb3dzYWJsZVN0YXRlAENv
+bXBpbGVyR2VuZXJhdGVkQXR0cmlidXRlAERlYnVnZ2VyTm9uVXNlckNvZGVBdHRyaWJ1dGUARGVi
+dWdnYWJsZUF0dHJpYnV0ZQBFZGl0b3JCcm93c2FibGVBdHRyaWJ1dGUAQXNzZW1ibHlUaXRsZUF0
+dHJpYnV0ZQBBc3NlbWJseVRyYWRlbWFya0F0dHJpYnV0ZQBUYXJnZXRGcmFtZXdvcmtBdHRyaWJ1
+dGUAQXNzZW1ibHlDb25maWd1cmF0aW9uQXR0cmlidXRlAEFzc2VtYmx5RGVzY3JpcHRpb25BdHRy
+aWJ1dGUAQ29tcGlsYXRpb25SZWxheGF0aW9uc0F0dHJpYnV0ZQBBc3NlbWJseVByb2R1Y3RBdHRy
+aWJ1dGUAQXNzZW1ibHlDb3B5cmlnaHRBdHRyaWJ1dGUAU1NJU1NjcmlwdENvbXBvbmVudEVudHJ5
+UG9pbnRBdHRyaWJ1dGUAQXNzZW1ibHlDb21wYW55QXR0cmlidXRlAFJ1bnRpbWVDb21wYXRpYmls
+aXR5QXR0cmlidXRlAFByZUV4ZWN1dGUAUG9zdEV4ZWN1dGUAdmFsdWUARGVzZXJpYWxpemUAU0Nf
+NTJiMjBkMzQyM2E1NDA3MzlkN2U5YTQzYTgyMDFjMWYAU3lzdGVtLlJ1bnRpbWUuVmVyc2lvbmlu
+ZwBUb1N0cmluZwBzZXRfTWF4SnNvbkxlbmd0aABTeXN0ZW0uQ29tcG9uZW50TW9kZWwAU0NfNTJi
+MjBkMzQyM2E1NDA3MzlkN2U5YTQzYTgyMDFjMWYuZGxsAHNldF9XaW5kU3BlZWRfSXNOdWxsAHNl
+dF9Mb25naXR1ZGVfSXNOdWxsAHNldF9MYXRpdHVkZV9Jc051bGwAc2V0X01lYXN1cmVtZW50VGlt
+ZV9Jc051bGwAc2V0X1RlbXBlcmF0dXJlX0lzTnVsbABTZXROdWxsAHNldF9TZWN1cml0eVByb3Rv
+Y29sAGdldF9JdGVtAHNldF9JdGVtAFN5c3RlbQByZXNvdXJjZU1hbgBTY3JpcHRNYWluAEZpcmVJ
+bmZvcm1hdGlvbgBTeXN0ZW0uQ29uZmlndXJhdGlvbgBTeXN0ZW0uR2xvYmFsaXphdGlvbgBTeXN0
+ZW0uV2ViLlNjcmlwdC5TZXJpYWxpemF0aW9uAFN5c3RlbS5SZWZsZWN0aW9uAEludmFsaWRPcGVy
+YXRpb25FeGNlcHRpb24AZ2V0X0lubmVyRXhjZXB0aW9uAEN1bHR1cmVJbmZvAE91dHB1dE5hbWVN
+YXAAT3V0cHV0TWFwAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuRFRTUnVudGltZVdyYXAATWljcm9zb2Z0
+LlNxbFNlcnZlci5EVFNQaXBlbGluZVdyYXAAU3lzdGVtLk5ldC5IdHRwAElGb3JtYXRQcm92aWRl
+cgBPdXRwdXQwQnVmZmVyAFBpcGVsaW5lQnVmZmVyAFNjcmlwdEJ1ZmZlcgBnZXRfUmVzb3VyY2VN
+YW5hZ2VyAFNlcnZpY2VQb2ludE1hbmFnZXIATWljcm9zb2Z0LlNxbFNlcnZlci5EdHMuUnVudGlt
+ZS5XcmFwcGVyAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuRHRzLlBpcGVsaW5lLldyYXBwZXIAR2V0QXdh
+aXRlcgBKYXZhU2NyaXB0U2VyaWFsaXplcgBGaXJlRXJyb3IALmN0b3IALmNjdG9yAE91dHB1dElE
+cwBTeXN0ZW0uRGlhZ25vc3RpY3MAU3lzdGVtLlJ1bnRpbWUuQ29tcGlsZXJTZXJ2aWNlcwBTeXN0
+ZW0uUmVzb3VyY2VzAFNDXzUyYjIwZDM0MjNhNTQwNzM5ZDdlOWE0M2E4MjAxYzFmLlByb3BlcnRp
+ZXMuUmVzb3VyY2VzLnJlc291cmNlcwBEZWJ1Z2dpbmdNb2RlcwBTQ181MmIyMGQzNDIzYTU0MDcz
+OWQ3ZTlhNDNhODIwMWMxZi5Qcm9wZXJ0aWVzAGdldF9SZWFkT25seVZhcmlhYmxlcwBCdWZmZXJD
+b2x1bW5JbmRleGVzAEdldENvbHVtbkluZGV4ZXMAU2V0dGluZ3MAU3lzdGVtLlRocmVhZGluZy5U
+YXNrcwBTeXN0ZW0uV2ViLkV4dGVuc2lvbnMAU3lzdGVtLkNvbGxlY3Rpb25zAENvbm5lY3Rpb25z
+AEJ1ZmZlcnMARmluaXNoT3V0cHV0cwBDcmVhdGVOZXdPdXRwdXRSb3dzAENvbmNhdABPYmplY3QA
+U3lzdGVtLk5ldABTZXRFbmRPZlJvd3NldABnZXRfRGVmYXVsdABHZXRSZXN1bHQASHR0cENsaWVu
+dABVc2VyQ29tcG9uZW50AFBhcmVudENvbXBvbmVudABTY3JpcHRDb21wb25lbnQAZ2V0X0NvbnRl
+bnQASHR0cENvbnRlbnQAZ2V0X0NvdW50AE1pY3Jvc29mdC5TcWxTZXJ2ZXIuVHhTY3JpcHQAQ29u
+dmVydABBcnJheUxpc3QATWljcm9zb2Z0LlNxbFNlcnZlci5QaXBlbGluZUhvc3QAUHJpbWVPdXRw
+dXQAR2V0VmFsdWVXaXRoQ29udGV4dABTY3JpcHRDb21wb25lbnRFdmFsQ29udGV4dABnZXRfRXZh
+bHVhdG9yQ29udGV4dABBZGRSb3cAZ2V0X0Fzc2VtYmx5AAADLAAAAy4AABV5AHkAeQB5AC0ATQBN
+AC0AZABkAAFhaAB0AHQAcABzADoALwAvAGEAcABpAC4AbwBwAGUAbgAtAG0AZQB0AGUAbwAuAGMA
+bwBtAC8AdgAxAC8AZgBvAHIAZQBjAGEAcwB0AD8AbABhAHQAaQB0AHUAZABlAD0AARcmAGwAbwBu
+AGcAaQB0AHUAZABlAD0AABkmAHMAdABhAHIAdABfAGQAYQB0AGUAPQAAFSYAZQBuAGQAXwBkAGEA
+dABlAD0AAEsmAGgAbwB1AHIAbAB5AD0AdABlAG0AcABlAHIAYQB0AHUAcgBlAF8AMgBtACwAdwBp
+AG4AZABfAHMAcABlAGUAZABfADEAMABtAAAfTwBwAGUAbgBNAGUAdABlAG8AUwBjAHIAaQBwAHQA
+AB9BAFAASQAgAEgA7QB2AOEAcwAgAFUAUgBMADoAIAABAQANaABvAHUAcgBsAHkAAAl0AGkAbQBl
+AAAddABlAG0AcABlAHIAYQB0AHUAcgBlAF8AMgBtAAAddwBpAG4AZABfAHMAcABlAGUAZABfADEA
+MABtAAApQQBQAEkAIABIAGkAYgBhACAAcgDpAHMAegBsAGUAdABlAGkAOgAgAAGAm0kAcwBOAHUA
+bABsACAAcAByAG8AcABlAHIAdAB5ACAAYwBhAG4AbgBvAHQAIABiAGUAIABzAGUAdAAgAHQAbwAg
+AEYAYQBsAHMAZQAuACAAQQBzAHMAaQBnAG4AIABhACAAdgBhAGwAdQBlACAAdABvACAAdABoAGUA
+IABjAG8AbAB1AG0AbgAgAGkAbgBzAHQAZQBhAGQALgAAEU8AdQB0AHAAdQB0ACAAMAAAE3AAXwBF
+AG4AZABEAGEAdABlAAAVcABfAEwAYQB0AGkAdAB1AGQAZQAAF3AAXwBMAG8AbgBnAGkAdAB1AGQA
+ZQAAF3AAXwBTAHQAYQByAHQARABhAHQAZQAAcVMAQwBfADUAMgBiADIAMABkADMANAAyADMAYQA1
+ADQAMAA3ADMAOQBkADcAZQA5AGEANAAzAGEAOAAyADAAMQBjADEAZgAuAFAAcgBvAHAAZQByAHQA
+aQBlAHMALgBSAGUAcwBvAHUAcgBjAGUAcwAAAksyguspt02tsRnMzeQNJQAEIAEBCAMgAAEFIAEB
+EREEIAEBDgUgAQERcSMHEg4ODg4OAhE5Ej0OEkESQRJBFRFFARJJFRFFAQ4IEk0OAgYAAQERgIUD
+IAAOBSACDg4OBCABDg4FAAEOHQ4FIAASgI0FAAIODg4KIAYBCA4ODggQAgogARUSgJEBEkkOBxUS
+gJEBEkkIIAAVEUUBEwAGFRFFARJJBCAAEwAEIAASSQUgABKAlQggABUSgJEBDgYVEoCRAQ4FFRFF
+AQ4GMAEBHgAOCQoBFRKAnQIOHAcVEoCdAg4cBiABEwETAAQgARwIBQABETkcBAAAEm0HAAIMDhKA
+pQQAAQwcAyAACAQgABJNCSADARJVHQgSWQUgAgEIHAMgAAIDBwEIBgACCBJZDgUgAR0ICAUgABKA
+tQYgARKAuRwFAAASgL0GIAEcEoDBCAABEoDFEYDJBSAAEoDNByACAQ4SgM0It3pcVhk04IkIiYRd
+zYCAzJEIsD9ffxHVCjoIMb84Vq02TjUDBhIUAwYSGAMGEgwDBhJdAwYSaQMGEm0DBhIgBCABAQwE
+IAEBAgUgAQEROQsgBAEIHQgdElUSWQUgAQESXQQgABE5BAAAEmkFAAEBEm0EAAASIAMAAAEDKAAM
+AygAAgQoABE5AygADgQIABJpBAgAEm0ECAASIAgBAAgAAAAAAB4BAAEAVAIWV3JhcE5vbkV4Y2Vw
+dGlvblRocm93cwEIAQACAAAAAAAoAQAjU0NfNTJiMjBkMzQyM2E1NDA3MzlkN2U5YTQzYTgyMDFj
+MWYAAAUBAAAAABYBABFDb3B5cmlnaHQgQCAgMjAyNgAASQEAGi5ORVRGcmFtZXdvcmssVmVyc2lv
+bj12NC43AQBUDhRGcmFtZXdvcmtEaXNwbGF5TmFtZRIuTkVUIEZyYW1ld29yayA0LjcEAQAAALQA
+AADOyu++AQAAAJEAAABsU3lzdGVtLlJlc291cmNlcy5SZXNvdXJjZVJlYWRlciwgbXNjb3JsaWIs
+IFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1
+NjE5MzRlMDg5I1N5c3RlbS5SZXNvdXJjZXMuUnVudGltZVJlc291cmNlU2V0AgAAAAAAAAAAAAAA
+UEFEUEFEULQAAABEQAAAAAAAAAAAAABeQAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUEAAAAAA
+AAAAAAAAAABfQ29yRGxsTWFpbgBtc2NvcmVlLmRsbAAAAAAA/yUAIAAQAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABABAA
+AAAYAACAAAAAAAAAAAAAAAAAAAABAAEAAAAwAACAAAAAAAAAAAAAAAAAAAABAAAAAABIAAAAWGAA
+AOwDAAAAAAAAAAAAAOwDNAAAAFYAUwBfAFYARQBSAFMASQBPAE4AXwBJAE4ARgBPAAAAAAC9BO/+
+AAABAAAAAQAAAAAAAAABAAAAAAA/AAAAAAAAAAQAAAACAAAAAAAAAAAAAAAAAAAARAAAAAEAVgBh
+AHIARgBpAGwAZQBJAG4AZgBvAAAAAAAkAAQAAABUAHIAYQBuAHMAbABhAHQAaQBvAG4AAAAAAAAA
+sARMAwAAAQBTAHQAcgBpAG4AZwBGAGkAbABlAEkAbgBmAG8AAAAoAwAAAQAwADAAMAAwADAANABi
+ADAAAAAaAAEAAQBDAG8AbQBtAGUAbgB0AHMAAAAAAAAAIgABAAEAQwBvAG0AcABhAG4AeQBOAGEA
+bQBlAAAAAAAAAAAAcAAkAAEARgBpAGwAZQBEAGUAcwBjAHIAaQBwAHQAaQBvAG4AAAAAAFMAQwBf
+ADUAMgBiADIAMABkADMANAAyADMAYQA1ADQAMAA3ADMAOQBkADcAZQA5AGEANAAzAGEAOAAyADAA
+MQBjADEAZgAAADAACAABAEYAaQBsAGUAVgBlAHIAcwBpAG8AbgAAAAAAMQAuADAALgAwAC4AMAAA
+AHAAKAABAEkAbgB0AGUAcgBuAGEAbABOAGEAbQBlAAAAUwBDAF8ANQAyAGIAMgAwAGQAMwA0ADIA
+MwBhADUANAAwADcAMwA5AGQANwBlADkAYQA0ADMAYQA4ADIAMAAxAGMAMQBmAC4AZABsAGwAAABI
+ABIAAQBMAGUAZwBhAGwAQwBvAHAAeQByAGkAZwBoAHQAAABDAG8AcAB5AHIAaQBnAGgAdAAgAEAA
+IAAgADIAMAAyADYAAAAqAAEAAQBMAGUAZwBhAGwAVAByAGEAZABlAG0AYQByAGsAcwAAAAAAAAAA
+AHgAKAABAE8AcgBpAGcAaQBuAGEAbABGAGkAbABlAG4AYQBtAGUAAABTAEMAXwA1ADIAYgAyADAA
+ZAAzADQAMgAzAGEANQA0ADAANwAzADkAZAA3AGUAOQBhADQAMwBhADgAMgAwADEAYwAxAGYALgBk
+AGwAbAAAAGgAJAABAFAAcgBvAGQAdQBjAHQATgBhAG0AZQAAAAAAUwBDAF8ANQAyAGIAMgAwAGQA
+MwA0ADIAMwBhADUANAAwADcAMwA5AGQANwBlADkAYQA0ADMAYQA4ADIAMAAxAGMAMQBmAAAANAAI
+AAEAUAByAG8AZAB1AGMAdABWAGUAcgBzAGkAbwBuAAAAMQAuADAALgAwAC4AMAAAADgACAABAEEA
+cwBzAGUAbQBiAGwAeQAgAFYAZQByAHMAaQBvAG4AAAAxAC4AMAAuADAALgAwAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAwAAABwMAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the Microsoft Visual Studio Tools for Applications project. Project names must be unique within a package."
+                  name="VSTAProjectName"
+                  typeConverter="NOTBROWSABLE">SC_52b20d3423a540739d7e9a43a8201c1f</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the programming language used by the script."
+                  name="ScriptLanguage"
+                  typeConverter="Microsoft.SqlServer.VSTAHosting.ScriptingLanguages">CSharp</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read-only variables."
+                  name="ReadOnlyVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIVariablePickerDlg">$Project::p_Latitude,$Project::p_Longitude,$Project::p_StartDate,$Project::p_EndDate</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read/write variables."
+                  name="ReadWriteVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIWriteableVariablePickerDlg"></property>
+                <property
+                  dataType="System.String"
+                  description="List of breakpoints present on the script."
+                  isArray="true"
+                  name="BreakpointCollection"
+                  typeConverter="NOTBROWSABLE">
+                  <arrayElements
+                    arrayElementCount="0" />
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Checksum to match component metedata against compiled codes."
+                  name="MetadataChecksum140"
+                  typeConverter="NOTBROWSABLE">5B</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ScriptComponentHost</property>
+              </properties>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0]"
+                  hasSideEffects="true"
+                  name="Output 0">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[WindSpeed]"
+                      dataType="r4"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[WindSpeed]"
+                      name="WindSpeed" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[MeasurementTime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[MeasurementTime]"
+                      name="MeasurementTime" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Longitude]"
+                      dataType="r4"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Longitude]"
+                      name="Longitude" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Latitude]"
+                      dataType="r4"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Latitude]"
+                      name="Latitude" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Temperature]"
+                      dataType="r4"
+                      lineageId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0].Columns[Temperature]"
+                      name="Temperature" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_PoC_Region]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[2025-06-N136\SQLEXPRESS.Weather]"
+                  connectionManagerRefId="Package.ConnectionManagers[2025-06-N136\SQLEXPRESS.Weather]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BoundaryWKT]"
+                      cachedDataType="nText"
+                      cachedName="BoundaryWKT"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BoundaryWKT]"
+                      lineageId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[BoundaryWKT]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ShapeGroup]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ShapeGroup"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShapeGroup]"
+                      lineageId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeGroup]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ShapeISO]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ShapeISO"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShapeISO]"
+                      lineageId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeISO]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ShapeName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ShapeName"
+                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShapeName]"
+                      lineageId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShapeName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ShapeName" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShapeISO]"
+                      dataType="wstr"
+                      length="10"
+                      name="ShapeISO" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShapeGroup]"
+                      dataType="wstr"
+                      length="10"
+                      name="ShapeGroup" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BoundaryWKT]"
+                      dataType="nText"
+                      name="BoundaryWKT" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\Script Component"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum.;Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;14"
+              description="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum."
+              name="Script Component"
+              version="14">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Stores the source code of the component"
+                  isArray="true"
+                  name="SourceCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="30">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[ComponentWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services component wrapper
+*  This module defines the base class for your component
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+
+public class UserComponent: ScriptComponent
+{
+    public Connections Connections;
+    public Variables Variables;
+    public UserComponent()
+    {
+        Connections = new Connections(this);
+        Variables = new Variables(this);
+    }
+
+    public Output0Buffer Output0Buffer;
+
+    public virtual void FinishOutputs()
+    {
+    }
+
+    private void MarkOutputsFinished()
+    {
+
+        if (null != Output0Buffer)
+        {
+            Output0Buffer.SetEndOfRowset();
+            Output0Buffer = null;
+        }
+
+    }
+
+    public override void PrimeOutput(int Outputs, int[] OutputIDs, PipelineBuffer[] Buffers, OutputNameMap OutputMap)
+    {
+       for(int Idx = 0; Idx < Outputs; Idx++)
+       {
+            if(OutputIDs[Idx] == GetOutputID(OutputMap, @"Output 0"))
+            {
+                Output0Buffer = new Output0Buffer(Buffers[Idx], GetColumnIndexes(OutputIDs[Idx]), OutputMap);
+            }
+        }
+
+        CreateNewOutputRows();
+
+        FinishOutputs();
+        MarkOutputsFinished();
+
+    }
+
+    public virtual void CreateNewOutputRows()
+    {
+    }
+
+}
+
+public class Connections
+{
+    ScriptComponent ParentComponent;
+
+    public Connections(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+}
+
+public class Variables
+{
+    ScriptComponent ParentComponent;
+
+    public Variables(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.resx]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[main.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[#region Help:  Introduction to the Script Component
+/* The Script Component allows you to perform virtually any operation that can be accomplished in
+ * a .Net application within the context of an Integration Services data flow.
+ *
+ * Expand the other regions which have "Help" prefixes for examples of specific ways to use
+ * Integration Services features within this script component. */
+#endregion
+
+#region Namespaces
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Net.Http;
+using System.Web.Script.Serialization;
+#endregion
+
+/// <summary>
+/// This is the class to which to add your code.  Do not change the name, attributes, or parent
+/// of this class.
+/// </summary>
+[Microsoft.SqlServer.Dts.Pipeline.SSISScriptComponentEntryPointAttribute]
+public class ScriptMain : UserComponent
+{
+    #region Help:  Using Integration Services variables and parameters
+    /* To use a variable in this script, first ensure that the variable has been added to
+     * either the list contained in the ReadOnlyVariables property or the list contained in
+     * the ReadWriteVariables property of this script component, according to whether or not your
+     * code needs to write into the variable.  To do so, save this script, close this instance of
+     * Visual Studio, and update the ReadOnlyVariables and ReadWriteVariables properties in the
+     * Script Transformation Editor window.
+     * To use a parameter in this script, follow the same steps. Parameters are always read-only.
+     *
+     * Example of reading from a variable or parameter:
+     *  DateTime startTime = Variables.MyStartTime;
+     *
+     * Example of writing to a variable:
+     *  Variables.myStringVariable = "new value";
+     */
+    #endregion
+
+    #region Help:  Using Integration Services Connnection Managers
+    /* Some types of connection managers can be used in this script component.  See the help topic
+     * "Working with Connection Managers Programatically" for details.
+     *
+     * To use a connection manager in this script, first ensure that the connection manager has
+     * been added to either the list of connection managers on the Connection Managers page of the
+     * script component editor.  To add the connection manager, save this script, close this instance of
+     * Visual Studio, and add the Connection Manager to the list.
+     *
+     * If the component needs to hold a connection open while processing rows, override the
+     * AcquireConnections and ReleaseConnections methods.
+     * 
+     * Example of using an ADO.Net connection manager to acquire a SqlConnection:
+     *  object rawConnection = Connections.SalesDB.AcquireConnection(transaction);
+     *  SqlConnection salesDBConn = (SqlConnection)rawConnection;
+     *
+     * Example of using a File connection manager to acquire a file path:
+     *  object rawConnection = Connections.Prices_zip.AcquireConnection(transaction);
+     *  string filePath = (string)rawConnection;
+     *
+     * Example of releasing a connection manager:
+     *  Connections.SalesDB.ReleaseConnection(rawConnection);
+     */
+    #endregion
+
+    #region Help:  Firing Integration Services Events
+    /* This script component can fire events.
+     *
+     * Example of firing an error event:
+     *  ComponentMetaData.FireError(10, "Process Values", "Bad value", "", 0, out cancel);
+     *
+     * Example of firing an information event:
+     *  ComponentMetaData.FireInformation(10, "Process Values", "Processing has started", "", 0, fireAgain);
+     *
+     * Example of firing a warning event:
+     *  ComponentMetaData.FireWarning(10, "Process Values", "No rows were received", "", 0);
+     */
+    #endregion
+
+    /// <summary>
+    /// This method is called once, before rows begin to be processed in the data flow.
+    ///
+    /// You can remove this method if you don't need to do anything here.
+    /// </summary>
+    public override void PreExecute()
+    {
+        base.PreExecute();
+        /*
+         * Add your code here
+         */
+    }
+
+    /// <summary>
+    /// This method is called after all the rows have passed through this component.
+    ///
+    /// You can delete this method if you don't need to do anything here.
+    /// </summary>
+    public override void PostExecute()
+    {
+        base.PostExecute();
+        /*
+         * Add your code here
+         */
+    }
+
+    public override void CreateNewOutputRows()
+    {
+        System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12;
+
+        string[] countries = { "USA", "HUN" }; // A két teszt ország
+        JavaScriptSerializer serializer = new JavaScriptSerializer { MaxJsonLength = Int32.MaxValue };
+
+        using (HttpClient client = new HttpClient())
+        {
+            foreach (var countryCode in countries)
+            {
+                try
+                {
+                    // 1. Letöltési link lekérése
+                    string metaUrl = $"https://www.geoboundaries.org/api/current/gbOpen/{countryCode}/ADM1/";
+                    string metaJson = client.GetStringAsync(metaUrl).GetAwaiter().GetResult();
+                    var metaDict = serializer.Deserialize<Dictionary<string, object>>(metaJson);
+                    string downloadUrl = metaDict["gjDownloadURL"].ToString();
+
+                    // 2. GeoJSON letöltése
+                    string geoJsonStr = client.GetStringAsync(downloadUrl).GetAwaiter().GetResult();
+                    var geoJson = serializer.Deserialize<Dictionary<string, object>>(geoJsonStr);
+                    var features = (System.Collections.ArrayList)geoJson["features"];
+
+                    // 3. Adatok feldolgozása
+                    foreach (Dictionary<string, object> feature in features)
+                    {
+                        var props = (Dictionary<string, object>)feature["properties"];
+                        var geometry = (Dictionary<string, object>)feature["geometry"];
+
+                        Output0Buffer.AddRow();
+                        Output0Buffer.ShapeName = props["shapeName"]?.ToString();
+                        Output0Buffer.ShapeISO = props["shapeISO"]?.ToString();
+                        Output0Buffer.ShapeGroup = props["shapeGroup"]?.ToString();
+
+                        // 4. Belső függvény meghívása: GeoJSON -> WKT konverzió
+                        string wkt = ConvertGeoJsonToWkt(geometry);
+                        if (!string.IsNullOrEmpty(wkt))
+                        {
+                            // A DT_NTEXT (Unicode) adattípushoz a stringet Unicode bájttömbbé kell alakítani
+                            byte[] wktBytes = System.Text.Encoding.Unicode.GetBytes(wkt);
+
+                            // A BlobColumn-hoz az AddBlobData metódussal tudunk adatot adni
+                            Output0Buffer.BoundaryWKT.AddBlobData(wktBytes);
+                        }
+                        else
+                        {
+                            // Ha véletlenül üres lenne a geometria
+                            //Output0Buffer.BoundaryWKT_IsNull = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    bool pbCancel = false;
+                    ComponentMetaData.FireError(0, "GeoBoundaries", $"Hiba: {ex.Message}", "", 0, out pbCancel);
+                }
+            }
+        }
+    }
+
+    // Segédfüggvény: GeoJSON Poligonok WKT (Well-Known Text) formátummá alakítása
+    private string ConvertGeoJsonToWkt(Dictionary<string, object> geometry)
+    {
+        string type = geometry["type"].ToString();
+        var coordsList = (System.Collections.ArrayList)geometry["coordinates"];
+
+        if (type == "Polygon")
+        {
+            return "POLYGON(" + ParsePolygon(coordsList) + ")";
+        }
+        else if (type == "MultiPolygon")
+        {
+            List<string> polys = new List<string>();
+            foreach (System.Collections.ArrayList poly in coordsList)
+            {
+                polys.Add("(" + ParsePolygon(poly) + ")");
+            }
+            return "MULTIPOLYGON(" + string.Join(",", polys) + ")";
+        }
+        return null;
+    }
+
+    // Segédfüggvény: A koordináta pontok összefűzése
+    private string ParsePolygon(System.Collections.ArrayList poly)
+    {
+        List<string> rings = new List<string>();
+        foreach (System.Collections.ArrayList ring in poly)
+        {
+            List<string> pts = new List<string>();
+            foreach (System.Collections.ArrayList pt in ring)
+            {
+                // A WKT formátumban a Longitude (0) jön először, majd a Latitude (1), szóközzel elválasztva
+                string lon = pt[0].ToString().Replace(",", ".");
+                string lat = pt[1].ToString().Replace(",", ".");
+                pts.Add($"{lon} {lat}");
+            }
+            rings.Add("(" + string.Join(",", pts) + ")");
+        }
+        return string.Join(",", rings);
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[BufferWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services buffer wrappers
+*  This module defines classes for accessing data flow buffers
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+
+public class Output0Buffer: ScriptBuffer
+
+{
+    public Output0Buffer(PipelineBuffer Buffer, int[] BufferColumnIndexes, OutputNameMap OutputMap)
+        : base(Buffer, BufferColumnIndexes, OutputMap)
+    {
+    }
+
+    public BlobColumn BoundaryWKT
+    {
+        get
+        {
+            return (BlobColumn)Buffer[BufferColumnIndexes[0]];
+        }
+    }
+    public bool BoundaryWKT_IsNull
+    {
+        get
+        {
+            return IsNull(0);
+        }
+    }
+
+    public String ShapeGroup
+    {
+        set
+        {
+            this[1] = value;
+        }
+    }
+    public bool ShapeGroup_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(1);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public String ShapeISO
+    {
+        set
+        {
+            this[2] = value;
+        }
+    }
+    public bool ShapeISO_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(2);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    public String ShapeName
+    {
+        set
+        {
+            this[3] = value;
+        }
+    }
+    public bool ShapeName_IsNull
+    {
+        set
+        {
+            if (value)
+            {
+                SetNull(3);
+            }
+            else
+            {
+                throw new InvalidOperationException("IsNull property cannot be set to False. Assign a value to the column instead.");
+            }
+        }
+    }
+
+    new public void AddRow()
+    {
+        base.AddRow();
+    }
+
+    new public void SetEndOfRowset()
+    {
+        base.SetEndOfRowset();
+    }
+
+    new public bool EndOfRowset()
+    {
+        return base.EndOfRowset();
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_31426422a262406daf7097cb7fe2e1a6.Properties.Settings.get_Default():SC_31426422a262406daf7097cb7fe2e1a6.Properties.Sett" +
+    "ings")]
+
+namespace SC_31426422a262406daf7097cb7fe2e1a6.Properties {
+    
+    
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
+        
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+        
+        public static Settings Default {
+            get {
+                return defaultInstance;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_31426422a262406daf7097cb7fe2e1a6.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_31426422a262406daf7097cb7fe2e1a6.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_31426422a262406daf7097cb7fe2e1a6.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace SC_31426422a262406daf7097cb7fe2e1a6.Properties {
+    
+    
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources {
+        
+        private static global::System.Resources.ResourceManager resourceMan;
+        
+        private static global::System.Globalization.CultureInfo resourceCulture;
+        
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources() {
+        }
+        
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager {
+            get {
+                if ((resourceMan == null)) {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SC_31426422a262406daf7097cb7fe2e1a6.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+        
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture {
+            get {
+                return resourceCulture;
+            }
+            set {
+                resourceCulture = value;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Project]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF16LE]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="3.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:Language>msBuild</msb:Language>
+    <msb:CodeName>SC_31426422a262406daf7097cb7fe2e1a6</msb:CodeName>
+    <msb:DisplayName>SC_31426422a262406daf7097cb7fe2e1a6</msb:DisplayName>
+    <msb:ProjectId>{3530F54A-3E6D-44F2-A935-E52F1AF81B1F}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="SC_31426422a262406daf7097cb7fe2e1a6.csproj" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="main.cs" />
+    <msb:File Include="BufferWrapper.cs" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+    <msb:File Include="ComponentWrapper.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\AssemblyInfo.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("SC_31426422a262406daf7097cb7fe2e1a6")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("SC_31426422a262406daf7097cb7fe2e1a6")]
+[assembly: AssemblyCopyright("Copyright @  2026")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.0.0")]
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.settings]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_31426422a262406daf7097cb7fe2e1a6.csproj]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{807BAE93-72BE-40D2-BED1-D40B763353EF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SC_31426422a262406daf7097cb7fe2e1a6</RootNamespace>
+    <AssemblyName>SC_31426422a262406daf7097cb7fe2e1a6</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.TxScript, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSRuntimeWrap, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSPipelineWrap, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.PipelineHost, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Compile Include="main.cs" />
+    <Compile Include="BufferWrapper.cs" />
+    <Compile Include="ComponentWrapper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- This section defines VSTA properties that describe the host-changable project properties. -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="cs" TemplatesPath="" />
+        <Host Name="ScriptComponent" IconIndex="0" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_SC170</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Stores the binary representation of the component"
+                  isArray="true"
+                  name="BinaryCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="2">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_31426422a262406daf7097cb7fe2e1a6.dll]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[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
+BAAYAAEAEACQBwAATQAFABkAAAAQAAUHYQdNAAYAGgAAARAAyAdhB4kACAAeAAYAEQiPAQYAkAeT
+AQYA9QWXAQEAsgibAQEAsgibAREA5ASfAREA0AGjAREAHAGnAVAgAAAAAMYAswMGAAEAWCAAAAAA
+xgC+AwYAAQBgIAAAAADGADMIBgABAMgiAAAAAIEAbwirAQEArCMAAAAAgQALBbUBAgDEJAAAAACG
+GLQGBgADAMwkAAAAAIYYtAYmAQMA1yQAAAAAhgiXALsBBgDxJAAAAACGCGwEvQAGAPokAAAAAIYI
+5gUQAAYABCUAAAAAhgiYBMABBwAbJQAAAACGCIoAEAAIACUlAAAAAIYIWATAAQkAPCUAAAAAhgh0
+ARAACgBGJQAAAACGCIMEwAELAF0lAAAAAIYARwkGAAwAZSUAAAAAhgBgCAYADABtJQAAAACGAGMI
+vQAMAHUlAAAAAIYYtAYGAAwAlSUAAAAAxgElCAYADACXJQAAAACBAAABBgAMALQlAAAAAMYAJgnF
+AQwAlSUAAAAAxgEzCAYAEAAJJgAAAACGGLQG0QEQABgmAAAAAIYYtAbRAREAJyYAAAAAgxi0BgYA
+EgAvJgAAAACTCB8G1wESAFsmAAAAAJMIuAHcARIAYiYAAAAAkwjEAeEBEgBqJgAAAACWCIMI5wET
+AHEmAAAAAIYYtAYGABMAeSYAAAAAkRi6BuwBEwAAAAEAYAkAAAEAWwkAAAEAGAYAAAIAowcAAAMA
+qAUAAAEAygMAAAEAygMAAAEAygMAAAEAygMAAAEAygMAAAEAygMAAAEAKwgAAAIAwQYAAAMAHQgA
+AAQAqAUAAAEAyAgAAAEAyAgAAAEAygMJALQGAQARALQGBgAZALQGCgApALQGEAAxALQGEAA5ALQG
+EABBALQGEABJALQGEABRALQGEABZALQGEABhALQGEABpALQGBgDpALQGBgAJAbQGFQAZAbQGBgDh
+ALMDBgDhAL4DBgAhAbYESABxALQGBgBxAAgEAQB5ALQGBgAxAUcITwB5AO0AVgAMAHAGZwAUAI8I
+dgBxANADewAcAMsEkgCZAP8DmQCxAKYGnQCJANIIogAxAXUJpgBBASwBqwBBAZoHsQDZAL0AtwCJ
+ADIJvQChAPgBBgDhAKcAwQCpADgBmQAxAUcIxwBJAZAGzQAxAWkJ6QAkALQGBgAkAPwA9QAxAfsE
++wCxAMsEGwExARQBIAHBALQGJgHBABgGMAHBAKMHNAHJAMsEGwHBAKcEOAHBANQEPQHBAK4EAQBZ
+AbQGEADBAEcJBgDBAGAIBgDBAGMIvQDhALQGBgDhAH4ARwHhALcHTgGZALQGBgBhAWIBVAFhAU4J
+XQHxALQGYwERAbQGBgAuAAsADAIuABMAFQIuABsANAIuACMAPQIuACsAZgIuADMAZgIuADsAZgIu
+AEMAPQIuAEsAbAIuAFMAZgIuAFsAgwJDAGMA0QLjAGsA0QIBAXsA0QIpAXMANAJJAXMANAIcANgA
+BgFDAQMAAQAHAAkACAALAAAAmwDwAQAAcAT1AQAA6gX5AQAAnAT1AQAAjgD5AQAAXAT1AQAAeAH5
+AQAAhwT1AQAAIwb9AQAA2AECAgAAhwgHAgIACAADAAIACQAFAAEACgAHAAEACwAJAAEADAALAAEA
+DQANAAEADgAPAAEADwARAAIAGwATAAIAHAAVAAEAHQAVAAIAHgAXAGAAcACLAO8ABIAAAAEAAAAA
+AAAAAAAAAAAAUQAAAAQAAAAAAAAAAAAAAGsByQAAAAAAEQAAAAAAAAAAAAAAdAHeCAAAAAAEAAAA
+AAAAAAAAAAB9AegHAAAAAAQAAgAAAAAAAAAAAIYB1gUAAAAAEQAAAAAAAAAAAAAAdAEFCQAAAAAE
+AAAAAAAAAAAAAABrAd0EAAAAABEAAAAAAAAAAAAAAHQBsgUAAAAAAAAAAAEAAAAPBwAANQCCAAAA
+AAAASURUU0NvbXBvbmVudE1ldGFEYXRhMTAwAElFbnVtZXJhYmxlYDEAVGFza2AxAFRhc2tBd2Fp
+dGVyYDEATGlzdGAxAERpY3Rpb25hcnlgMgBTQ18zMTQyNjQyMmEyNjI0MDZkYWY3MDk3Y2I3ZmUy
+ZTFhNgA8TW9kdWxlPgBHZXRPdXRwdXRJRABzZXRfU2hhcGVJU08AZ2V0X0JvdW5kYXJ5V0tUAGdl
+dF9Db21wb25lbnRNZXRhRGF0YQBBZGRCbG9iRGF0YQBtc2NvcmxpYgBTeXN0ZW0uQ29sbGVjdGlv
+bnMuR2VuZXJpYwBHZXRTdHJpbmdBc3luYwBBZGQATWFya091dHB1dHNGaW5pc2hlZABSZXBsYWNl
+AGRlZmF1bHRJbnN0YW5jZQBnZXRfVW5pY29kZQBnZXRfTWVzc2FnZQBJRGlzcG9zYWJsZQBSdW50
+aW1lVHlwZUhhbmRsZQBHZXRUeXBlRnJvbUhhbmRsZQBzZXRfU2hhcGVOYW1lAE1pY3Jvc29mdC5T
+cWxTZXJ2ZXIuRHRzLlBpcGVsaW5lAFNlY3VyaXR5UHJvdG9jb2xUeXBlAGdldF9DdWx0dXJlAHNl
+dF9DdWx0dXJlAHJlc291cmNlQ3VsdHVyZQBBcHBsaWNhdGlvblNldHRpbmdzQmFzZQBEaXNwb3Nl
+AEVkaXRvckJyb3dzYWJsZVN0YXRlAENvbXBpbGVyR2VuZXJhdGVkQXR0cmlidXRlAERlYnVnZ2Vy
+Tm9uVXNlckNvZGVBdHRyaWJ1dGUARGVidWdnYWJsZUF0dHJpYnV0ZQBFZGl0b3JCcm93c2FibGVB
+dHRyaWJ1dGUAQXNzZW1ibHlUaXRsZUF0dHJpYnV0ZQBBc3NlbWJseVRyYWRlbWFya0F0dHJpYnV0
+ZQBUYXJnZXRGcmFtZXdvcmtBdHRyaWJ1dGUAQXNzZW1ibHlDb25maWd1cmF0aW9uQXR0cmlidXRl
+AEFzc2VtYmx5RGVzY3JpcHRpb25BdHRyaWJ1dGUAQ29tcGlsYXRpb25SZWxheGF0aW9uc0F0dHJp
+YnV0ZQBBc3NlbWJseVByb2R1Y3RBdHRyaWJ1dGUAQXNzZW1ibHlDb3B5cmlnaHRBdHRyaWJ1dGUA
+U1NJU1NjcmlwdENvbXBvbmVudEVudHJ5UG9pbnRBdHRyaWJ1dGUAQXNzZW1ibHlDb21wYW55QXR0
+cmlidXRlAFJ1bnRpbWVDb21wYXRpYmlsaXR5QXR0cmlidXRlAFByZUV4ZWN1dGUAUG9zdEV4ZWN1
+dGUAdmFsdWUARGVzZXJpYWxpemUARW5jb2RpbmcAU3lzdGVtLlJ1bnRpbWUuVmVyc2lvbmluZwBU
+b1N0cmluZwBzZXRfTWF4SnNvbkxlbmd0aABTeXN0ZW0uQ29tcG9uZW50TW9kZWwAU0NfMzE0MjY0
+MjJhMjYyNDA2ZGFmNzA5N2NiN2ZlMmUxYTYuZGxsAHNldF9TaGFwZUlTT19Jc051bGwAZ2V0X0Jv
+dW5kYXJ5V0tUX0lzTnVsbABzZXRfU2hhcGVOYW1lX0lzTnVsbABzZXRfU2hhcGVHcm91cF9Jc051
+bGwAU2V0TnVsbABzZXRfU2VjdXJpdHlQcm90b2NvbABnZXRfSXRlbQBzZXRfSXRlbQBTeXN0ZW0A
+cmVzb3VyY2VNYW4AU2NyaXB0TWFpbgBKb2luAEJsb2JDb2x1bW4AUGFyc2VQb2x5Z29uAFN5c3Rl
+bS5Db25maWd1cmF0aW9uAFN5c3RlbS5HbG9iYWxpemF0aW9uAFN5c3RlbS5XZWIuU2NyaXB0LlNl
+cmlhbGl6YXRpb24AU3lzdGVtLlJlZmxlY3Rpb24ASW52YWxpZE9wZXJhdGlvbkV4Y2VwdGlvbgBD
+dWx0dXJlSW5mbwBPdXRwdXROYW1lTWFwAE91dHB1dE1hcABNaWNyb3NvZnQuU3FsU2VydmVyLkRU
+U1BpcGVsaW5lV3JhcABTeXN0ZW0uTmV0Lkh0dHAAc2V0X1NoYXBlR3JvdXAAT3V0cHV0MEJ1ZmZl
+cgBQaXBlbGluZUJ1ZmZlcgBTY3JpcHRCdWZmZXIAZ2V0X1Jlc291cmNlTWFuYWdlcgBTZXJ2aWNl
+UG9pbnRNYW5hZ2VyAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuRHRzLlBpcGVsaW5lLldyYXBwZXIAR2V0
+QXdhaXRlcgBKYXZhU2NyaXB0U2VyaWFsaXplcgBGaXJlRXJyb3IASUVudW1lcmF0b3IAR2V0RW51
+bWVyYXRvcgAuY3RvcgAuY2N0b3IAT3V0cHV0SURzAFN5c3RlbS5EaWFnbm9zdGljcwBTeXN0ZW0u
+UnVudGltZS5Db21waWxlclNlcnZpY2VzAFN5c3RlbS5SZXNvdXJjZXMAU0NfMzE0MjY0MjJhMjYy
+NDA2ZGFmNzA5N2NiN2ZlMmUxYTYuUHJvcGVydGllcy5SZXNvdXJjZXMucmVzb3VyY2VzAERlYnVn
+Z2luZ01vZGVzAFNDXzMxNDI2NDIyYTI2MjQwNmRhZjcwOTdjYjdmZTJlMWE2LlByb3BlcnRpZXMA
+VmFyaWFibGVzAEdldEJ5dGVzAEJ1ZmZlckNvbHVtbkluZGV4ZXMAR2V0Q29sdW1uSW5kZXhlcwBT
+ZXR0aW5ncwBTeXN0ZW0uVGhyZWFkaW5nLlRhc2tzAFN5c3RlbS5XZWIuRXh0ZW5zaW9ucwBTeXN0
+ZW0uQ29sbGVjdGlvbnMAQ29ubmVjdGlvbnMAQnVmZmVycwBGaW5pc2hPdXRwdXRzAENyZWF0ZU5l
+d091dHB1dFJvd3MAQ29uY2F0AE9iamVjdABTeXN0ZW0uTmV0AFNldEVuZE9mUm93c2V0AENvbnZl
+cnRHZW9Kc29uVG9Xa3QAZ2V0X0RlZmF1bHQAR2V0UmVzdWx0AEh0dHBDbGllbnQAVXNlckNvbXBv
+bmVudABQYXJlbnRDb21wb25lbnQAU2NyaXB0Q29tcG9uZW50AGdldF9DdXJyZW50AE1pY3Jvc29m
+dC5TcWxTZXJ2ZXIuVHhTY3JpcHQAQXJyYXlMaXN0AE1pY3Jvc29mdC5TcWxTZXJ2ZXIuUGlwZWxp
+bmVIb3N0AFByaW1lT3V0cHV0AE1vdmVOZXh0AFN5c3RlbS5UZXh0AEFkZFJvdwBnZXRfQXNzZW1i
+bHkAcG9seQBnZW9tZXRyeQBvcF9FcXVhbGl0eQBJc051bGxPckVtcHR5AAAAB1UAUwBBAAAHSABV
+AE4AAGNoAHQAdABwAHMAOgAvAC8AdwB3AHcALgBnAGUAbwBiAG8AdQBuAGQAYQByAGkAZQBzAC4A
+bwByAGcALwBhAHAAaQAvAGMAdQByAHIAZQBuAHQALwBnAGIATwBwAGUAbgAvAAANLwBBAEQATQAx
+AC8AABtnAGoARABvAHcAbgBsAG8AYQBkAFUAUgBMAAARZgBlAGEAdAB1AHIAZQBzAAAVcAByAG8A
+cABlAHIAdABpAGUAcwAAEWcAZQBvAG0AZQB0AHIAeQAAE3MAaABhAHAAZQBOAGEAbQBlAAARcwBo
+AGEAcABlAEkAUwBPAAAVcwBoAGEAcABlAEcAcgBvAHUAcAAAG0cAZQBvAEIAbwB1AG4AZABhAHIA
+aQBlAHMAAA1IAGkAYgBhADoAIAAAAQAJdAB5AHAAZQAAF2MAbwBvAHIAZABpAG4AYQB0AGUAcwAA
+D1AAbwBsAHkAZwBvAG4AABFQAE8ATABZAEcATwBOACgAAAMpAAAZTQB1AGwAdABpAFAAbwBsAHkA
+ZwBvAG4AAAMoAAAbTQBVAEwAVABJAFAATwBMAFkARwBPAE4AKAAAAywAAAMuAAADIAAAgJtJAHMA
+TgB1AGwAbAAgAHAAcgBvAHAAZQByAHQAeQAgAGMAYQBuAG4AbwB0ACAAYgBlACAAcwBlAHQAIAB0
+AG8AIABGAGEAbABzAGUALgAgAEEAcwBzAGkAZwBuACAAYQAgAHYAYQBsAHUAZQAgAHQAbwAgAHQA
+aABlACAAYwBvAGwAdQBtAG4AIABpAG4AcwB0AGUAYQBkAC4AABFPAHUAdABwAHUAdAAgADAAAHFT
+AEMAXwAzADEANAAyADYANAAyADIAYQAyADYAMgA0ADAANgBkAGEAZgA3ADAAOQA3AGMAYgA3AGYA
+ZQAyAGUAMQBhADYALgBQAHIAbwBwAGUAcgB0AGkAZQBzAC4AUgBlAHMAbwB1AHIAYwBlAHMAAJJC
+DjaFCE9FtCJdrRflhNsABCABAQgDIAABBSABARERBCABAQ4GIAEBEYCBKwcTHQ4SORI9HQ4IDg4O
+Dg4VEUEBDhJFFRJJAg4cFRJJAg4cDh0FElESVQIGAAEBEYCVBgADDg4ODgkgARUSgJ0BDg4GFRKA
+nQEOCCAAFRFBARMABRURQQEOBCAAEwAGMAEBHgAOCAoBFRJJAg4cBhUSSQIOHAYgARMBEwADIAAO
+BCAAEkUDIAAcBAABAg4FAAASgKEFIAEdBQ4FIAEBHQUDIAACBSAAEoClBQACDg4OCiAGAQgODg4I
+EAIQBwYOElkVEl0BDhJFElkSUQUAAgIODgUVEl0BDgUgAQETAAoAAg4OFRKAqQEOFAcHFRJdAQ4S
+RRUSXQEOEkUODhJRBCABHAgFIAIODg4JIAMBEmUdCBJpAwYSZQMGHQgEIAECCAUgAgEIHAMHAQgG
+AAIIEmkOBSABHQgICAABEoCxEYC1BSAAEoC5ByACAQ4SgLkIt3pcVhk04IkIiYRdzYCAzJEIMb84
+Vq02TjUIsD9ffxHVCjoDBhIUAwYSGAMGEgwDBhJxAwYSeQMGEn0DBhIgCSABDhUSSQIOHAUgAQ4S
+WQQgABJtBCABAQILIAQBCB0IHRJlEmkFIAEBEnEEAAASeQQAABJ9BQABARJ9BAAAEiADAAABBCgA
+Em0DKAACAygADgQIABJ5BAgAEn0ECAASIAgBAAgAAAAAAB4BAAEAVAIWV3JhcE5vbkV4Y2VwdGlv
+blRocm93cwEIAQACAAAAAAAoAQAjU0NfMzE0MjY0MjJhMjYyNDA2ZGFmNzA5N2NiN2ZlMmUxYTYA
+AAUBAAAAABYBABFDb3B5cmlnaHQgQCAgMjAyNgAATQEAHC5ORVRGcmFtZXdvcmssVmVyc2lvbj12
+NC43LjIBAFQOFEZyYW1ld29ya0Rpc3BsYXlOYW1lFC5ORVQgRnJhbWV3b3JrIDQuNy4yBAEAAAAA
+ALQAAADOyu++AQAAAJEAAABsU3lzdGVtLlJlc291cmNlcy5SZXNvdXJjZVJlYWRlciwgbXNjb3Js
+aWIsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdh
+NWM1NjE5MzRlMDg5I1N5c3RlbS5SZXNvdXJjZXMuUnVudGltZVJlc291cmNlU2V0AgAAAAAAAAAA
+AAAAUEFEUEFEULQAAAC4PgAAAAAAAAAAAADSPgAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxD4A
+AAAAAAAAAAAAAABfQ29yRGxsTWFpbgBtc2NvcmVlLmRsbAAAAAAA/yUAIAAQAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAQ
+AAAAGAAAgAAAAAAAAAAAAAAAAAAAAQABAAAAMAAAgAAAAAAAAAAAAAAAAAAAAQAAAAAASAAAAFhA
+AADsAwAAAAAAAAAAAADsAzQAAABWAFMAXwBWAEUAUgBTAEkATwBOAF8ASQBOAEYATwAAAAAAvQTv
+/gAAAQAAAAEAAAAAAAAAAQAAAAAAPwAAAAAAAAAEAAAAAgAAAAAAAAAAAAAAAAAAAEQAAAABAFYA
+YQByAEYAaQBsAGUASQBuAGYAbwAAAAAAJAAEAAAAVAByAGEAbgBzAGwAYQB0AGkAbwBuAAAAAAAA
+ALAETAMAAAEAUwB0AHIAaQBuAGcARgBpAGwAZQBJAG4AZgBvAAAAKAMAAAEAMAAwADAAMAAwADQA
+YgAwAAAAGgABAAEAQwBvAG0AbQBlAG4AdABzAAAAAAAAACIAAQABAEMAbwBtAHAAYQBuAHkATgBh
+AG0AZQAAAAAAAAAAAHAAJAABAEYAaQBsAGUARABlAHMAYwByAGkAcAB0AGkAbwBuAAAAAABTAEMA
+XwAzADEANAAyADYANAAyADIAYQAyADYAMgA0ADAANgBkAGEAZgA3ADAAOQA3AGMAYgA3AGYAZQAy
+AGUAMQBhADYAAAAwAAgAAQBGAGkAbABlAFYAZQByAHMAaQBvAG4AAAAAADEALgAwAC4AMAAuADAA
+AABwACgAAQBJAG4AdABlAHIAbgBhAGwATgBhAG0AZQAAAFMAQwBfADMAMQA0ADIANgA0ADIAMgBh
+ADIANgAyADQAMAA2AGQAYQBmADcAMAA5ADcAYwBiADcAZgBlADIAZQAxAGEANgAuAGQAbABsAAAA
+SAASAAEATABlAGcAYQBsAEMAbwBwAHkAcgBpAGcAaAB0AAAAQwBvAHAAeQByAGkAZwBoAHQAIABA
+ACAAIAAyADAAMgA2AAAAKgABAAEATABlAGcAYQBsAFQAcgBhAGQAZQBtAGEAcgBrAHMAAAAAAAAA
+AAB4ACgAAQBPAHIAaQBnAGkAbgBhAGwARgBpAGwAZQBuAGEAbQBlAAAAUwBDAF8AMwAxADQAMgA2
+ADQAMgAyAGEAMgA2ADIANAAwADYAZABhAGYANwAwADkANwBjAGIANwBmAGUAMgBlADEAYQA2AC4A
+ZABsAGwAAABoACQAAQBQAHIAbwBkAHUAYwB0AE4AYQBtAGUAAAAAAFMAQwBfADMAMQA0ADIANgA0
+ADIAMgBhADIANgAyADQAMAA2AGQAYQBmADcAMAA5ADcAYwBiADcAZgBlADIAZQAxAGEANgAAADQA
+CAABAFAAcgBvAGQAdQBjAHQAVgBlAHIAcwBpAG8AbgAAADEALgAwAC4AMAAuADAAAAA4AAgAAQBB
+AHMAcwBlAG0AYgBsAHkAIABWAGUAcgBzAGkAbwBuAAAAMQAuADAALgAwAC4AMAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAMAAAA5D4AAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the Microsoft Visual Studio Tools for Applications project. Project names must be unique within a package."
+                  name="VSTAProjectName"
+                  typeConverter="NOTBROWSABLE">SC_31426422a262406daf7097cb7fe2e1a6</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the programming language used by the script."
+                  name="ScriptLanguage"
+                  typeConverter="Microsoft.SqlServer.VSTAHosting.ScriptingLanguages">CSharp</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read-only variables."
+                  name="ReadOnlyVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIVariablePickerDlg"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read/write variables."
+                  name="ReadWriteVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIWriteableVariablePickerDlg"></property>
+                <property
+                  dataType="System.String"
+                  description="List of breakpoints present on the script."
+                  isArray="true"
+                  name="BreakpointCollection"
+                  typeConverter="NOTBROWSABLE">
+                  <arrayElements
+                    arrayElementCount="0" />
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Checksum to match component metedata against compiled codes."
+                  name="MetadataChecksum140"
+                  typeConverter="NOTBROWSABLE">15</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ScriptComponentHost</property>
+              </properties>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\Script Component.Outputs[Output 0]"
+                  hasSideEffects="true"
+                  name="Output 0">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[BoundaryWKT]"
+                      dataType="nText"
+                      lineageId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[BoundaryWKT]"
+                      name="BoundaryWKT" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeGroup]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeGroup]"
+                      name="ShapeGroup" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeISO]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeISO]"
+                      name="ShapeISO" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeName]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Data Flow Task\Script Component.Outputs[Output 0].Columns[ShapeName]"
+                      name="ShapeName" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task.Paths[Output 0]"
+              endId="Package\Data Flow Task\Copy Column.Inputs[Copy Column Input]"
+              name="Output 0"
+              startId="Package\Data Flow Task\GetOpenMeteoData.Outputs[Output 0]" />
+            <path
+              refId="Package\Data Flow Task.Paths[Output 01]"
+              endId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Output 0"
+              startId="Package\Data Flow Task\Script Component.Outputs[Output 0]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{871211DC-C04C-4B07-B4DC-CA972C232417}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4F1AB272-B12E-4814-AE3E-93FC2F5F81F4}"
+          SQLTask:SqlStatementSource="-- Ürítsük ki a cél táblát a PoC futtatása előtt&#xA;TRUNCATE TABLE PoC_Region;&#xA;&#xA;-- 1. LÉPÉS: Betöltés és alapvető érvényesítés (MakeValid)&#xA;INSERT INTO PoC_Region (ShapeName, ShapeISO, ShapeGroup, Boundary)&#xA;SELECT &#xA;    ShapeName, &#xA;    ShapeISO, &#xA;    ShapeGroup, &#xA;    geography::STGeomFromText(BoundaryWKT, 4326).MakeValid()&#xA;FROM &#xA;    stg_PoC_Region&#xA;WHERE &#xA;    BoundaryWKT IS NOT NULL;&#xA;&#xA;-- 2. LÉPÉS: Intelligens korrekció! &#xA;-- Csak azokat a poligonokat fordítjuk meg, amelyek kifordultak (a Földgömb több mint felét elfoglalják)&#xA;UPDATE PoC_Region&#xA;SET Boundary = Boundary.ReorientObject()&#xA;WHERE Boundary.EnvelopeAngle() &gt; 90;&#xA;&#xA;-- Staging tábla takarítása&#xA;TRUNCATE TABLE stg_PoC_Region;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{F7ED55EF-8452-4372-A522-96BBD7CD5366}"
+      DTS:From="Package\Data Flow Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Execute SQL Task" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Data Flow Task"
+          TopLeft="212.499988389512,114.399999204477" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="223.333321130939,263.466664834552" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="287.699988389512,155.999999204477">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.0333327414264,107.466665630075"
+              Start="0,0"
+              End="18.0333327414264,99.9666656300754">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.7333328150377" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,49.7333328150377"
+                    Point2="0,53.7333328150377"
+                    Point3="4,53.7333328150377" />
+                  <mssgle:LineSegment
+                    End="14.0333327414264,53.7333328150377" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.0333327414264,53.7333328150377"
+                    Point2="18.0333327414264,53.7333328150377"
+                    Point3="18.0333327414264,57.7333328150377" />
+                  <mssgle:LineSegment
+                    End="18.0333327414264,99.9666656300754" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Data Flow Task\GetOpenMeteoData"
+          TopLeft="169.99999071161,171.599998806715" />
+        <NodeLayout
+          Size="141.6,41.6"
+          Id="Package\Data Flow Task\Copy Column"
+          TopLeft="181.666656740838,315.466664472951" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Output 0]"
+          TopLeft="254.866657014026,213.199998806715">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,102.266665666236"
+              Start="0,0"
+              End="0,94.766665666236">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,94.766665666236" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,39.383332833118,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\Data Flow Task\Script Component"
+          TopLeft="511.666638710434,200.199998607834" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Data Flow Task\OLE DB Destination"
+          TopLeft="449.999975413085,317.333331332472" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Output 01]"
+          TopLeft="592.466638710434,241.799998607834">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-56.8666632973485,75.5333327246374"
+              Start="0,0"
+              End="-56.8666632973485,68.0333327246374">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.7666663623187" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.7666663623187"
+                    Point2="0,37.7666663623187"
+                    Point3="-4,37.7666663623187" />
+                  <mssgle:LineSegment
+                    End="-52.8666632973485,37.7666663623187" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-52.8666632973485,37.7666663623187"
+                    Point2="-56.8666632973485,37.7666663623187"
+                    Point3="-56.8666632973485,41.7666663623187" />
+                  <mssgle:LineSegment
+                    End="-56.8666632973485,68.0333327246374" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
