@@ -26,11 +26,12 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">2025-06-N136</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAZd+/YAB3AkmHoTdy+T3/igAAAAACAAAAAAAQZgAAAAEAACAAAABsmUGrid3sJs0JCVyCXOGvkQMPbxP35grqOYm/wPC60wAAAAAOgAAAAAIAACAAAABehN0IZ60RArR+6w520uQiwcndGXJxli3n114QRCS77pAAAADtsFkrXoiva2xbP6FdUh+g2v6MACEPCYzyCvF1WaRoXBT+x7j+OvLAyBzBKTZjljjoDgAoqQM4fn/+rVdtP3y632JNLngVs5GLdTfmO2bEnQKJoyC64LOp48cJ/AaWo8jj2UDNVuQZrABjNOm4hT60mOhmqauS0qWEtUjFDlOMt4V/jD9BsaGAW725IZiLi8VAAAAApMTXYFu6nvp1kQnAD0emc1CHH0C/B+gbxkfrJjO7TbORX6GlBTCX0cTfy+p4LkWja7BVwfsAUUdfqXl5JSyZww==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAzpe6KVBqzkeIGbCeSrQ4FQAAAAACAAAAAAAQZgAAAAEAACAAAABHGa6jMxJovpT7372xN/mPzzG1Dn1G+ZUg1XU8GT2o8wAAAAAOgAAAAAIAACAAAADpDz1JILEmUpJK+ElL6WNUs/ZqFBiCP3dmLVOYPmgI8ZAAAAAAfD/GcOMH9W8FGUrOXXbp1fuJHK9n5J+7d48GQpNylOTXNbTuwoydUYguT0hzmCN+F8AdgRbFBzOUNdTbDgPIJ7F7JN3Kx0zBldfoHn3RxR61O0HwlyJKMXhlVz26+1Dk0sJ1hPNrSGNq7xm5WYXBYX4Wjv0TK+WO7OEVw1XPFsWBfesOsRaD82Gd/+rLM6JAAAAA7XmHOSLDhATyBkEeFgmcJadeKrfZNLVt04XaNBSB3FRaBOSjIPn7q0GVFR97/ObZMmF38L2T95nyWDalV59QQQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="Extract.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Transform.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers />
         <SSIS:DeploymentInfo>
@@ -42,17 +43,17 @@
                 <SSIS:Property SSIS:Name="Name">Extract</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">24</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">40</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{C4DE3370-9A5A-4109-B583-F33AEEE4F30E}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{6C1D4E0B-1D6F-47B6-A46C-57D3107642B0}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
               </SSIS:Properties>
               <SSIS:Parameters>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.ConnectByProxy">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.ConnectByProxy">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -67,7 +68,7 @@
                     <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.ConnectionString">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.ConnectionString">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -78,11 +79,11 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Data Source=2025-06-N136\SQLEXPRESS;Initial Catalog=Weather;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{4F1AB272-B12E-4814-AE3E-93FC2F5F81F4}2025-06-N136\SQLEXPRESS.Weather;Auto Translate=False;</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Data Source=DESKTOP-BEMSCMB\SQLEXPRESS;Initial Catalog=Weather;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Extract-{6D02FE6D-F627-4566-81AC-C020E2D08F71}DESKTOP-BEMSCMB\SQLEXPRESS.Weather;Auto Translate=False;</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.ConnectRetryCount">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.ConnectRetryCount">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -97,7 +98,7 @@
                     <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.ConnectRetryInterval">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.ConnectRetryInterval">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -112,7 +113,7 @@
                     <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.ConnectUsingManagedIdentity">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.ConnectUsingManagedIdentity">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -127,7 +128,7 @@
                     <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.InitialCatalog">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.InitialCatalog">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -142,7 +143,7 @@
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.Password">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.Password">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -156,7 +157,7 @@
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.RetainSameConnection">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.RetainSameConnection">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -171,7 +172,7 @@
                     <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.ServerName">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.ServerName">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -182,11 +183,11 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">2025-06-N136\SQLEXPRESS</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">DESKTOP-BEMSCMB\SQLEXPRESS</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
-                <SSIS:Parameter SSIS:Name="CM.2025-06-N136\SQLEXPRESS.Weather.UserName">
+                <SSIS:Parameter SSIS:Name="CM.DESKTOP-BEMSCMB\SQLEXPRESS.Weather.UserName">
                   <SSIS:Properties>
                     <SSIS:Property SSIS:Name="ID">
                     </SSIS:Property>
@@ -475,6 +476,23 @@
                   </SSIS:Properties>
                 </SSIS:Parameter>
               </SSIS:Parameters>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Transform.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{44147E80-7420-4C78-92E9-007350EDB3A2}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Transform</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{B6B85694-F7EF-47FA-8B96-A599244DCE03}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
             </SSIS:PackageMetaData>
           </SSIS:PackageInfo>
         </SSIS:DeploymentInfo>
