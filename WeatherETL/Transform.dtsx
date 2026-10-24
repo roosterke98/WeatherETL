@@ -11,12 +11,1734 @@
   DTS:LocaleID="1038"
   DTS:ObjectName="Transform"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{B6B85694-F7EF-47FA-8B96-A599244DCE03}">
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{8076D03F-AF7A-4662-8792-1BA228897498}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E7F5F8BD-DA13-4499-8DC7-49A63E97054E}"
+      DTS:ObjectName="DESKTOP-BEMSCMB\SQLEXPRESS.Weather">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BEMSCMB\SQLEXPRESS;Initial Catalog=Weather;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Transform-{E7F5F8BD-DA13-4499-8DC7-49A63E97054E}DESKTOP-BEMSCMB\SQLEXPRESS.Weather;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\LoadLocations"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{740C35A4-65A9-4509-8084-BE541A910CB2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="LoadLocations"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E7F5F8BD-DA13-4499-8DC7-49A63E97054E}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="SELECT &#xA;    nl.Latitude, nl.Longitude, nl.CityName, r.RegionId&#xA;INTO #TempLocations&#xA;FROM meta.NewLocation nl&#xA;LEFT JOIN dw.Region r &#xA;    ON r.Boundary.STIntersects(geography::Point(nl.Latitude, nl.Longitude, 4326)) = 1 &#xA;   AND r.IsCurrent = 1&#xA;WHERE nl.Status = 'Pending';&#xA;&#xA;UPDATE d&#xA;SET d.IsCurrent = 0, &#xA;    d.ValidTo = GETDATE()&#xA;FROM dw.Location d&#xA;INNER JOIN #TempLocations t ON d.Latitude = t.Latitude AND d.Longitude = t.Longitude&#xA;WHERE d.IsCurrent = 1&#xA;  AND (d.CityName &lt;&gt; t.CityName OR ISNULL(d.RegionId, -1) &lt;&gt; ISNULL(t.RegionId, -1));&#xA;&#xA;INSERT INTO dw.Location (Latitude, Longitude, CityName, RegionId, ValidFrom, ValidTo, IsCurrent)&#xA;SELECT &#xA;    Latitude, Longitude, CityName, RegionId, GETDATE(), '9999-12-31', 1&#xA;FROM #TempLocations t&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dw.Location d &#xA;    WHERE d.Latitude = t.Latitude AND d.Longitude = t.Longitude AND d.IsCurrent = 1&#xA;);&#xA;&#xA;DROP TABLE #TempLocations;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\LoadWeatherData"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{BA905015-B380-4BD1-B07B-AD1369EB48DE}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="LoadWeatherData"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\LoadWeatherData\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\LoadWeatherData\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LoadWeatherData\Conditional Split.Inputs[Conditional Split Input].Columns[WeatherDataId]"
+                      cachedDataType="i8"
+                      cachedName="WeatherDataId"
+                      lineageId="Package\LoadWeatherData\Lookup.Outputs[Lookup Match Output].Columns[WeatherDataId]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LoadWeatherData\Conditional Split.Outputs[New]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="New"
+                  synchronousInputId="Package\LoadWeatherData\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[ISNULL](#{Package\LoadWeatherData\Lookup.Outputs[Lookup Match Output].Columns[WeatherDataId]})</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(WeatherDataId)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherData\Conditional Split.Outputs[Update]"
+                  description="Output 2 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Update"
+                  synchronousInputId="Package\LoadWeatherData\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\LoadWeatherData\Lookup.Outputs[Lookup Match Output].Columns[WeatherDataId]})</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(WeatherDataId)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">1</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherData\Conditional Split.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\LoadWeatherData\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherData\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\LoadWeatherData\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LoadWeatherData\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\LoadWeatherData\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LoadWeatherData\Derived Column.Inputs[Derived Column Input].Columns[MeasurementTime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="MeasurementTime"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[MeasurementTime]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\LoadWeatherData\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[IsForecast]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[IsForecast]"
+                      name="IsForecast"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[MeasurementTime]} &gt; [GETDATE]() ? (DT_BOOL)1 : (DT_BOOL)0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">MeasurementTime &gt; GETDATE() ? (DT_BOOL)1 : (DT_BOOL)0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[LoadTimeStamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[LoadTimeStamp]"
+                      name="LoadTimeStamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[ValidFrom]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[ValidFrom]"
+                      name="ValidFrom"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\LoadWeatherData\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LoadWeatherData\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT WeatherDataId, Latitude, Longitude, MeasurementTime FROM dw.WeatherData WHERE IsCurrent = 1</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT WeatherDataId, Latitude, Longitude, MeasurementTime FROM dw.WeatherData WHERE IsCurrent = 1) [refTable]
+where [refTable].[Latitude] = ? and [refTable].[Longitude] = ? and [refTable].[MeasurementTime] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="WeatherDataId" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Latitude" dataType="DT_NUMERIC" length="0" precision="9" scale="6" codePage="0"/&gt;&lt;referenceColumn name="Longitude" dataType="DT_NUMERIC" length="0" precision="9" scale="6" codePage="0"/&gt;&lt;referenceColumn name="MeasurementTime" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Latitude]};#{Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Longitude]};#{Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[MeasurementTime]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LoadWeatherData\Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LoadWeatherData\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LoadWeatherData\Lookup.Inputs[Lookup Input].Columns[Latitude]"
+                      cachedDataType="numeric"
+                      cachedName="Latitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Latitude]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Latitude</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadWeatherData\Lookup.Inputs[Lookup Input].Columns[Longitude]"
+                      cachedDataType="numeric"
+                      cachedName="Longitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Longitude]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Longitude</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadWeatherData\Lookup.Inputs[Lookup Input].Columns[MeasurementTime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="MeasurementTime"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[MeasurementTime]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">MeasurementTime</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LoadWeatherData\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\LoadWeatherData\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Lookup.Outputs[Lookup Match Output].Columns[WeatherDataId]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\LoadWeatherData\Lookup.Outputs[Lookup Match Output].Columns[WeatherDataId]"
+                      name="WeatherDataId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">WeatherDataId</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherData\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\LoadWeatherData\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherData\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\LoadWeatherData\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LoadWeatherData\OLE DB Command"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="OLE DB Command"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE dw.WeatherData SET IsCurrent = 0, ValidTo = ? WHERE WeatherDataId = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LoadWeatherData\OLE DB Command.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input].Columns[LoadTimeStamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LoadTimeStamp"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[LoadTimeStamp]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input].Columns[WeatherDataId]"
+                      cachedDataType="i8"
+                      cachedName="WeatherDataId"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\LoadWeatherData\Lookup.Outputs[Lookup Match Output].Columns[WeatherDataId]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="dbTimeStamp2"
+                      name="Param_0"
+                      scale="7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">1073741889</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="i8"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LoadWeatherData\OLE DB Command.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherData\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LoadWeatherData\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dw].[WeatherData]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LoadWeatherData\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Latitude]"
+                      cachedDataType="numeric"
+                      cachedName="Latitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Latitude]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Longitude]"
+                      cachedDataType="numeric"
+                      cachedName="Longitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Longitude]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MeasurementTime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="MeasurementTime"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MeasurementTime]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[MeasurementTime]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Temperature]"
+                      cachedDataType="numeric"
+                      cachedName="Temperature"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Temperature]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Temperature]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ApparentTemperature]"
+                      cachedDataType="numeric"
+                      cachedName="ApparentTemperature"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ApparentTemperature]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[ApparentTemperature]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Precipitation]"
+                      cachedDataType="numeric"
+                      cachedName="Precipitation"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Precipitation]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Precipitation]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PrecipitationProbability]"
+                      cachedDataType="numeric"
+                      cachedName="PrecipitationProbability"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrecipitationProbability]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[PrecipitationProbability]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Rain]"
+                      cachedDataType="numeric"
+                      cachedName="Rain"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Rain]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Rain]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Snowfall]"
+                      cachedDataType="numeric"
+                      cachedName="Snowfall"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Snowfall]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Snowfall]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[WindDirection]"
+                      cachedDataType="numeric"
+                      cachedName="WindDirection"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindDirection]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindDirection]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[WindSpeed]"
+                      cachedDataType="numeric"
+                      cachedName="WindSpeed"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindSpeed]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindSpeed]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[WindGusts]"
+                      cachedDataType="numeric"
+                      cachedName="WindGusts"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindGusts]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindGusts]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DirectNormalIrradiance]"
+                      cachedDataType="numeric"
+                      cachedName="DirectNormalIrradiance"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DirectNormalIrradiance]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DirectNormalIrradiance]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DiffuseHorizontalIrradiance]"
+                      cachedDataType="numeric"
+                      cachedName="DiffuseHorizontalIrradiance"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiffuseHorizontalIrradiance]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiffuseHorizontalIrradiance]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ShortwaveRadiation]"
+                      cachedDataType="numeric"
+                      cachedName="ShortwaveRadiation"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShortwaveRadiation]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[ShortwaveRadiation]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RelativeHumidity]"
+                      cachedDataType="numeric"
+                      cachedName="RelativeHumidity"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RelativeHumidity]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[RelativeHumidity]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DewPoint]"
+                      cachedDataType="numeric"
+                      cachedName="DewPoint"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DewPoint]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DewPoint]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CloudCover]"
+                      cachedDataType="numeric"
+                      cachedName="CloudCover"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CloudCover]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[CloudCover]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Visibility]"
+                      cachedDataType="numeric"
+                      cachedName="Visibility"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Visibility]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Visibility]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[WeatherCondition]"
+                      cachedDataType="i4"
+                      cachedName="WeatherCondition"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WeatherCondition]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WeatherCondition]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IsForecast]"
+                      cachedDataType="bool"
+                      cachedName="IsForecast"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsForecast]"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[IsForecast]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LoadTimeStamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LoadTimeStamp"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadTimeStamp]"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[LoadTimeStamp]" />
+                    <inputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ValidFrom]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ValidFrom"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ValidFrom]"
+                      lineageId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output].Columns[ValidFrom]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WeatherDataId]"
+                      dataType="i8"
+                      name="WeatherDataId" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
+                      dataType="numeric"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
+                      dataType="numeric"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MeasurementTime]"
+                      dataType="dbTimeStamp"
+                      name="MeasurementTime" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Temperature]"
+                      dataType="numeric"
+                      name="Temperature"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ApparentTemperature]"
+                      dataType="numeric"
+                      name="ApparentTemperature"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Precipitation]"
+                      dataType="numeric"
+                      name="Precipitation"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrecipitationProbability]"
+                      dataType="numeric"
+                      name="PrecipitationProbability"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Rain]"
+                      dataType="numeric"
+                      name="Rain"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Snowfall]"
+                      dataType="numeric"
+                      name="Snowfall"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindDirection]"
+                      dataType="numeric"
+                      name="WindDirection"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindSpeed]"
+                      dataType="numeric"
+                      name="WindSpeed"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindGusts]"
+                      dataType="numeric"
+                      name="WindGusts"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DirectNormalIrradiance]"
+                      dataType="numeric"
+                      name="DirectNormalIrradiance"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiffuseHorizontalIrradiance]"
+                      dataType="numeric"
+                      name="DiffuseHorizontalIrradiance"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShortwaveRadiation]"
+                      dataType="numeric"
+                      name="ShortwaveRadiation"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RelativeHumidity]"
+                      dataType="numeric"
+                      name="RelativeHumidity"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DewPoint]"
+                      dataType="numeric"
+                      name="DewPoint"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CloudCover]"
+                      dataType="numeric"
+                      name="CloudCover"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Visibility]"
+                      dataType="numeric"
+                      name="Visibility"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[WeatherCondition]"
+                      dataType="i4"
+                      name="WeatherCondition" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsForecast]"
+                      dataType="bool"
+                      name="IsForecast" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadTimeStamp]"
+                      dataType="dbTimeStamp2"
+                      name="LoadTimeStamp"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ValidFrom]"
+                      dataType="dbTimeStamp2"
+                      name="ValidFrom"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ValidTo]"
+                      dataType="dbTimeStamp2"
+                      name="ValidTo"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      dataType="bool"
+                      name="IsCurrent" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LoadWeatherData\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LoadWeatherData\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[WeatherData]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1250</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\LoadWeatherData\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLEXPRESS.Weather]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Latitude]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Latitude]"
+                      name="Latitude"
+                      precision="9"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Longitude]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Longitude]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Longitude]"
+                      name="Longitude"
+                      precision="9"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[MeasurementTime]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MeasurementTime]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[MeasurementTime]"
+                      name="MeasurementTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Temperature]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Temperature]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Temperature]"
+                      name="Temperature"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[ApparentTemperature]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ApparentTemperature]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[ApparentTemperature]"
+                      name="ApparentTemperature"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Precipitation]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Precipitation]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Precipitation]"
+                      name="Precipitation"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[PrecipitationProbability]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PrecipitationProbability]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[PrecipitationProbability]"
+                      name="PrecipitationProbability"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Rain]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Rain]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Rain]"
+                      name="Rain"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Snowfall]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Snowfall]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Snowfall]"
+                      name="Snowfall"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindDirection]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[WindDirection]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindDirection]"
+                      name="WindDirection"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindSpeed]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[WindSpeed]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindSpeed]"
+                      name="WindSpeed"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindGusts]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[WindGusts]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WindGusts]"
+                      name="WindGusts"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DirectNormalIrradiance]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DirectNormalIrradiance]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DirectNormalIrradiance]"
+                      name="DirectNormalIrradiance"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiffuseHorizontalIrradiance]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DiffuseHorizontalIrradiance]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiffuseHorizontalIrradiance]"
+                      name="DiffuseHorizontalIrradiance"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[ShortwaveRadiation]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ShortwaveRadiation]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[ShortwaveRadiation]"
+                      name="ShortwaveRadiation"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[RelativeHumidity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RelativeHumidity]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[RelativeHumidity]"
+                      name="RelativeHumidity"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DewPoint]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DewPoint]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[DewPoint]"
+                      name="DewPoint"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[CloudCover]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CloudCover]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[CloudCover]"
+                      name="CloudCover"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Visibility]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Visibility]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[Visibility]"
+                      name="Visibility"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WeatherCondition]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[WeatherCondition]"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].Columns[WeatherCondition]"
+                      name="WeatherCondition"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
+                      dataType="numeric"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Longitude]"
+                      dataType="numeric"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MeasurementTime]"
+                      dataType="dbTimeStamp"
+                      name="MeasurementTime" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Temperature]"
+                      dataType="numeric"
+                      name="Temperature"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ApparentTemperature]"
+                      dataType="numeric"
+                      name="ApparentTemperature"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Precipitation]"
+                      dataType="numeric"
+                      name="Precipitation"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PrecipitationProbability]"
+                      dataType="numeric"
+                      name="PrecipitationProbability"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Rain]"
+                      dataType="numeric"
+                      name="Rain"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Snowfall]"
+                      dataType="numeric"
+                      name="Snowfall"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[WindDirection]"
+                      dataType="numeric"
+                      name="WindDirection"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[WindSpeed]"
+                      dataType="numeric"
+                      name="WindSpeed"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[WindGusts]"
+                      dataType="numeric"
+                      name="WindGusts"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DirectNormalIrradiance]"
+                      dataType="numeric"
+                      name="DirectNormalIrradiance"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DiffuseHorizontalIrradiance]"
+                      dataType="numeric"
+                      name="DiffuseHorizontalIrradiance"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ShortwaveRadiation]"
+                      dataType="numeric"
+                      name="ShortwaveRadiation"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RelativeHumidity]"
+                      dataType="numeric"
+                      name="RelativeHumidity"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DewPoint]"
+                      dataType="numeric"
+                      name="DewPoint"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CloudCover]"
+                      dataType="numeric"
+                      name="CloudCover"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Visibility]"
+                      dataType="numeric"
+                      name="Visibility"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[WeatherCondition]"
+                      dataType="i4"
+                      name="WeatherCondition" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Latitude]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Latitude]"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Longitude]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Longitude]"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MeasurementTime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MeasurementTime]"
+                      name="MeasurementTime" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Temperature]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Temperature]"
+                      name="Temperature"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ApparentTemperature]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ApparentTemperature]"
+                      name="ApparentTemperature"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Precipitation]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Precipitation]"
+                      name="Precipitation"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PrecipitationProbability]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PrecipitationProbability]"
+                      name="PrecipitationProbability"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Rain]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Rain]"
+                      name="Rain"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Snowfall]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Snowfall]"
+                      name="Snowfall"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[WindDirection]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[WindDirection]"
+                      name="WindDirection"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[WindSpeed]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[WindSpeed]"
+                      name="WindSpeed"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[WindGusts]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[WindGusts]"
+                      name="WindGusts"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DirectNormalIrradiance]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DirectNormalIrradiance]"
+                      name="DirectNormalIrradiance"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiffuseHorizontalIrradiance]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiffuseHorizontalIrradiance]"
+                      name="DiffuseHorizontalIrradiance"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ShortwaveRadiation]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ShortwaveRadiation]"
+                      name="ShortwaveRadiation"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RelativeHumidity]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RelativeHumidity]"
+                      name="RelativeHumidity"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DewPoint]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DewPoint]"
+                      name="DewPoint"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CloudCover]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CloudCover]"
+                      name="CloudCover"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Visibility]"
+                      dataType="numeric"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Visibility]"
+                      name="Visibility"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[WeatherCondition]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[WeatherCondition]"
+                      name="WeatherCondition" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\LoadWeatherData.Paths[Derived Column Output]"
+              endId="Package\LoadWeatherData\Lookup.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\LoadWeatherData\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\LoadWeatherData.Paths[Lookup Match Output]"
+              endId="Package\LoadWeatherData\Conditional Split.Inputs[Conditional Split Input]"
+              name="Lookup Match Output"
+              startId="Package\LoadWeatherData\Lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\LoadWeatherData.Paths[New]"
+              endId="Package\LoadWeatherData\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="New"
+              startId="Package\LoadWeatherData\Conditional Split.Outputs[New]" />
+            <path
+              refId="Package\LoadWeatherData.Paths[OLE DB Source Output]"
+              endId="Package\LoadWeatherData\Derived Column.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\LoadWeatherData\OLE DB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\LoadWeatherData.Paths[Update]"
+              endId="Package\LoadWeatherData\OLE DB Command.Inputs[OLE DB Command Input]"
+              name="Update"
+              startId="Package\LoadWeatherData\Conditional Split.Outputs[Update]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\MetaStatusUpdate"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{69B46A7A-B084-44F4-B786-1D75FA4D33B8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="MetaStatusUpdate"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E7F5F8BD-DA13-4499-8DC7-49A63E97054E}"
+          SQLTask:SqlStatementSource="UPDATE meta.NewLocation &#xA;SET &#xA;    Status = 'Completed', &#xA;    FinishDate = GETDATE()&#xA;WHERE Status = 'Pending';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\TransformWKTtoGeopgrahyData"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4513d341-d6e0-4704-a21d-eb0beaba7768}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="TransformWKTtoGeopgrahyData"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E7F5F8BD-DA13-4499-8DC7-49A63E97054E}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="UPDATE d&#xA;SET d.IsCurrent = 0, &#xA;    d.ValidTo = GETDATE()&#xA;FROM dw.Region d&#xA;INNER JOIN stg.Region s ON d.CountryCode = s.ShapeGroup&#xA;WHERE d.IsCurrent = 1&#xA;  -- Csak akkor zárjuk le, ha tényleg van érdemi változás a névben vagy a geometriában&#xA;  AND (d.RegionName &lt;&gt; s.ShapeName OR d.Boundary.STEquals(geography::STGeomFromText(CAST(s.BoundaryWKT AS VARCHAR(MAX)), 4326)) = 0);&#xA;&#xA;&#xA;INSERT INTO dw.Region (CountryCode, RegionName, Boundary, ValidFrom, ValidTo, IsCurrent)&#xA;SELECT &#xA;    ShapeGroup AS CountryCode,&#xA;    ShapeName AS RegionName,&#xA;    CASE &#xA;        WHEN geography::STGeomFromText(CAST(BoundaryWKT AS VARCHAR(MAX)), 4326).MakeValid().EnvelopeAngle() &gt; 90 &#xA;        THEN geography::STGeomFromText(CAST(BoundaryWKT AS VARCHAR(MAX)), 4326).MakeValid().ReorientObject()&#xA;        ELSE geography::STGeomFromText(CAST(BoundaryWKT AS VARCHAR(MAX)), 4326).MakeValid()&#xA;    END AS Boundary,&#xA;    GETDATE(),&#xA;    '9999-12-31',&#xA;    1&#xA;FROM stg.Region s&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dw.Region d &#xA;    WHERE d.CountryCode = s.ShapeGroup AND d.IsCurrent = 1&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{8DDB5AAB-00D5-4DB0-89D6-E61438487192}"
+      DTS:From="Package\LoadWeatherData"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\MetaStatusUpdate" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{9F827D1A-1662-4FA8-B554-4DC3B1B63C31}"
+      DTS:From="Package\TransformWKTtoGeopgrahyData"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\LoadLocations" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{6B4A8328-54BB-4160-A7DB-259E2CA69F0F}"
+      DTS:From="Package\LoadLocations"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\MetaStatusUpdate" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{40E7E73A-EEFE-49BA-80F8-AA7F9B07FD20}"
+      DTS:EventID="9437232"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{5748A91D-4F41-4BDB-A654-F567B18B0F9F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Execute SQL Task"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{3E71D3FC-C6B6-4044-BBA1-DA71082231EC}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{E7F5F8BD-DA13-4499-8DC7-49A63E97054E}"
+              SQLTask:SqlStatementSource="INSERT INTO meta.ErrorLog (PackageName, ComponentName, ErrorMessage)&#xA;VALUES (?, ?, ?);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::SourceName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
 <!--If you manually edit this section and make a mistake, you can delete it. -->
@@ -24,5 +1746,364 @@
 <Objects
   Version="8">
   <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="240,42"
+          Id="Package\TransformWKTtoGeopgrahyData"
+          TopLeft="428,103" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\LoadWeatherData"
+          TopLeft="213,104" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\LoadLocations"
+          TopLeft="532,198" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\MetaStatusUpdate"
+          TopLeft="457,321" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="297,146">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="204.5,175"
+              Start="0,0"
+              End="204.5,167.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,110.864864864865" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,110.864864864865"
+                    Point2="0,114.864864864865"
+                    Point3="4,114.864864864865" />
+                  <mssgle:LineSegment
+                    End="200.5,114.864864864865" />
+                  <mssgle:CubicBezierSegment
+                    Point1="200.5,114.864864864865"
+                    Point2="204.5,114.864864864865"
+                    Point3="204.5,118.864864864865" />
+                  <mssgle:LineSegment
+                    End="204.5,167.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="548,145">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="59.5,53"
+              Start="0,0"
+              End="59.5,45.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.5"
+                    Point2="0,26.5"
+                    Point3="4,26.5" />
+                  <mssgle:LineSegment
+                    End="55.5,26.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="55.5,26.5"
+                    Point2="59.5,26.5"
+                    Point3="59.5,30.5" />
+                  <mssgle:LineSegment
+                    End="59.5,45.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="607.5,240">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-38.5,81"
+              Start="0,0"
+              End="-38.5,73.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.1468531468531" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,44.1468531468531"
+                    Point2="0,48.1468531468531"
+                    Point3="-4,48.1468531468531" />
+                  <mssgle:LineSegment
+                    End="-34.5,48.1468531468531" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-34.5,48.1468531468531"
+                    Point2="-38.5,48.1468531468531"
+                    Point3="-38.5,52.1468531468531" />
+                  <mssgle:LineSegment
+                    End="-38.5,73.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\LoadWeatherData">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\LoadWeatherData\OLE DB Source"
+          TopLeft="309,39" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\LoadWeatherData\Derived Column"
+          TopLeft="309,114" />
+        <EdgeLayout
+          Id="Package\LoadWeatherData.Paths[OLE DB Source Output]"
+          TopLeft="387.75,81">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33"
+              Start="0,0"
+              End="0,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="115,42"
+          Id="Package\LoadWeatherData\Lookup"
+          TopLeft="332,205" />
+        <EdgeLayout
+          Id="Package\LoadWeatherData.Paths[Derived Column Output]"
+          TopLeft="388.75,156">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49"
+              Start="0,0"
+              End="0,41.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="159,42"
+          Id="Package\LoadWeatherData\Conditional Split"
+          TopLeft="309,294" />
+        <EdgeLayout
+          Id="Package\LoadWeatherData.Paths[Lookup Match Output]"
+          TopLeft="389,247">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47"
+              Start="0,0"
+              End="0,39.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,13.9453125,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177,42"
+          Id="Package\LoadWeatherData\OLE DB Destination"
+          TopLeft="199,398" />
+        <EdgeLayout
+          Id="Package\LoadWeatherData.Paths[New]"
+          TopLeft="363.333333333333,336">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-75.8333333333333,62"
+              Start="0,0"
+              End="-75.8333333333333,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.1706102117061" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.1706102117061"
+                    Point2="0,25.1706102117061"
+                    Point3="-4,25.1706102117061" />
+                  <mssgle:LineSegment
+                    End="-71.8333333333333,25.1706102117061" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-71.8333333333333,25.1706102117061"
+                    Point2="-75.8333333333333,25.1706102117061"
+                    Point3="-75.8333333333333,29.1706102117061" />
+                  <mssgle:LineSegment
+                    End="-75.8333333333333,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.1507096354167,30.1706102117061,20.4680859375,9.3974609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="173,42"
+          Id="Package\LoadWeatherData\OLE DB Command"
+          TopLeft="422,397" />
+        <EdgeLayout
+          Id="Package\LoadWeatherData.Paths[Update]"
+          TopLeft="413.666666666667,336">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="94.8333333333334,61"
+              Start="0,0"
+              End="94.8333333333334,53.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.7646326276463" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.7646326276463"
+                    Point2="0,24.7646326276463"
+                    Point3="4,24.7646326276463" />
+                  <mssgle:LineSegment
+                    End="90.8333333333334,24.7646326276463" />
+                  <mssgle:CubicBezierSegment
+                    Point1="90.8333333333334,24.7646326276463"
+                    Point2="94.8333333333334,24.7646326276463"
+                    Point3="94.8333333333334,28.7646326276463" />
+                  <mssgle:LineSegment
+                    End="94.8333333333334,53.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="31.1363736979167,29.7646326276463,32.5605859375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\LoadWeatherData\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\LoadWeatherData\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\LoadWeatherData\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="170,42"
+          Id="Package.EventHandlers[OnError]\Execute SQL Task"
+          TopLeft="555,176" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
