@@ -11,8 +11,8 @@
   DTS:LocaleID="1038"
   DTS:ObjectName="Extract"
   DTS:PackageType="5"
-  DTS:VersionBuild="48"
-  DTS:VersionGUID="{B065B8B5-011E-4E8F-971A-A1D3A400879C}">
+  DTS:VersionBuild="51"
+  DTS:VersionGUID="{04D9DC49-0B1E-4229-8AC6-7F425CB230AB}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -41,11 +41,11 @@
             <DTS:Property
               DTS:Name="ServerPassword"
               Sensitive="1"
-              Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAzpe6KVBqzkeIGbCeSrQ4FQAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAABkrNBEEYyMyOSYXc3+TrMKg+Dg+iof0JZWW/IZuPeSPwAAAAAOgAAAAAIAACAAAADHNXs66RNtRD22pBH86jnDH6lgzbv2NtTcohS3+eUvHxAAAABI6nIauqQXbDhX21s9hUm3QAAAAM7vNio1/Mjwd10PPVIHEui36L4Mo0bh8a3AwJfDW+/TkBuzu/G4bfpIUJEZkrVy3WKgCw2z4FjhV8Ia6X3z7Jg</DTS:Property>
+              Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAzpe6KVBqzkeIGbCeSrQ4FQAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAABwZJbI1DWgShYL7I4QW46iOfrAwtsHYJJZz4NZECDKqgAAAAAOgAAAAAIAACAAAABtymivBABytQ7Gfvml/3aP1TusU9p2KsyX5R8xlBrP0RAAAAD1neOKrbWj3QPVLuCzmgzwQAAAAJavuyqUjqHoM2cB2aJhpDiWdGBk2FDPhcIGhTm5wxce+PQErX8+Y12UNaE0xYesBPfbgEqN7qo9/2EYVsXtPak</DTS:Property>
             <DTS:Property
               DTS:Name="ProxyPassword"
               Sensitive="1"
-              Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAzpe6KVBqzkeIGbCeSrQ4FQAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAADCtGhZdRKUwIxQVqmyQGnP7q67m0OkerqVjc9Q0DCHXwAAAAAOgAAAAAIAACAAAAA3sHSAxzK1qHAFz6YXiF77iY2eDY4R/kTXoqmLAg5kGRAAAADHpy4Fzm+jPXGNJo+ZenzKQAAAAIyTWEqLBqoy5fwN4eZAu/G7WxilKTcdY0/bzKMG/mDhAOxkMRPKSWlXaRAHdd373NZe75khP6pkW27YkzI1Wu8</DTS:Property>
+              Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAzpe6KVBqzkeIGbCeSrQ4FQAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAADQljssJR0QOT6+pWTbQyse4xABkYbeHCqVEC7Ap9/HPQAAAAAOgAAAAAIAACAAAADCYQD4BJYEj9Nc2V/GCRLt5WDNidARi/N1FIs/CCuOQBAAAADn4MGtzYAJtffOrXVpFjnfQAAAAE1NXpgFHoCr6gMBH9lKl+ql9z+iqSsXdNSuwx+Zx3V25T8piyh0FPBn26Knpk63ug/ks6ZnQueq2DO/vAdPTX8</DTS:Property>
           </DTS:HttpConnection>
         </DTS:ConnectionManager>
       </DTS:ObjectData>
@@ -4063,13 +4063,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
       </DTS:Variables>
       <DTS:Executables>
         <DTS:Executable
-          DTS:refId="Package.EventHandlers[OnError]\Execute SQL Task"
+          DTS:refId="Package.EventHandlers[OnError]\ExtractErrorLog"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
           DTS:DTSID="{397216F9-7AC0-40D5-9D22-C29D3EC28F59}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
-          DTS:ObjectName="Execute SQL Task"
+          DTS:ObjectName="ExtractErrorLog"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
           <DTS:Variables />
           <DTS:ObjectData>
@@ -4113,13 +4113,17 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="178,42"
-          Id="Package\ExtractWeatherData"
-          TopLeft="543.499988389512,209.399999204477" />
+          Size="172,42"
+          Id="Package\Execute Transform"
+          TopLeft="411,383" />
         <NodeLayout
           Size="158,42"
           Id="Package\ExtractMapData"
           TopLeft="303,212" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\ExtractWeatherData"
+          TopLeft="543.499988389512,209.399999204477" />
         <NodeLayout
           Size="186,42"
           Id="Package\Truncate Stage tables"
@@ -4192,10 +4196,6 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,42"
-          Id="Package\Execute Transform"
-          TopLeft="411,383" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="382,254">
@@ -4267,96 +4267,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
       </GraphLayout>
     </LayoutInfo>
   </Package>
-  <TaskHost
-    design-time-name="Package\ExtractWeatherData">
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="192,42"
-          Id="Package\ExtractWeatherData\GetLocationsToUpdate"
-          TopLeft="400,193" />
-        <NodeLayout
-          Size="245,42"
-          Id="Package\ExtractWeatherData\GetWeatherDataFromOpenMeteo"
-          TopLeft="381,329" />
-        <EdgeLayout
-          Id="Package\ExtractWeatherData.Paths[OLE DB Source Output]"
-          TopLeft="499.75,235">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,94"
-              Start="0,0"
-              End="0,86.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,86.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="168,42"
-          Id="Package\ExtractWeatherData\LoadWeatherData"
-          TopLeft="421,474" />
-        <EdgeLayout
-          Id="Package\ExtractWeatherData.Paths[Output 0]"
-          TopLeft="504.25,371">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,103"
-              Start="0,0"
-              End="0,95.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,95.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="156,42"
+          Id="Package.EventHandlers[OnError]\ExtractErrorLog"
+          TopLeft="447,176" />
       </GraphLayout>
     </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\ExtractWeatherData\GetLocationsToUpdate">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\ExtractWeatherData\LoadWeatherData">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
+  </DtsEventHandler>
   <TaskHost
     design-time-name="Package\ExtractMapData">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="234,42"
           Id="Package\ExtractMapData\GetPendingLocationsFromMeta"
@@ -4365,28 +4292,6 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
           Size="247,42"
           Id="Package\ExtractMapData\GetMapDataFrom_geoBoundaries"
           TopLeft="357,317" />
-        <EdgeLayout
-          Id="Package\ExtractMapData.Paths[OLE DB Source Output]"
-          TopLeft="477.25,206">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,111"
-              Start="0,0"
-              End="0,103.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,103.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
           Size="148,42"
           Id="Package\ExtractMapData\LoadMapData"
@@ -4410,7 +4315,33 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\ExtractMapData.Paths[OLE DB Source Output]"
+          TopLeft="477.25,206">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,111"
+              Start="0,0"
+              End="0,103.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,103.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -4437,17 +4368,94 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAA]]></arrayElement>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <DtsEventHandler
-    design-time-name="Package.EventHandlers[OnError]">
+  <TaskHost
+    design-time-name="Package\ExtractWeatherData">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="170,42"
-          Id="Package.EventHandlers[OnError]\Execute SQL Task"
-          TopLeft="449,168" />
+          Size="245,42"
+          Id="Package\ExtractWeatherData\GetWeatherDataFromOpenMeteo"
+          TopLeft="381,329" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\ExtractWeatherData\LoadWeatherData"
+          TopLeft="421,474" />
+        <NodeLayout
+          Size="192,42"
+          Id="Package\ExtractWeatherData\GetLocationsToUpdate"
+          TopLeft="400,193" />
+        <EdgeLayout
+          Id="Package\ExtractWeatherData.Paths[OLE DB Source Output]"
+          TopLeft="499.75,235">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,94"
+              Start="0,0"
+              End="0,86.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,86.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\ExtractWeatherData.Paths[Output 0]"
+          TopLeft="504.25,371">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,103"
+              Start="0,0"
+              End="0,95.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,95.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
-  </DtsEventHandler>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ExtractWeatherData\LoadWeatherData">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ExtractWeatherData\GetLocationsToUpdate">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
