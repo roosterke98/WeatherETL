@@ -1374,7 +1374,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
     dict.Alpha3Code AS CountryCode 
 FROM meta.NewLocation nl
 INNER JOIN meta.CountryDictionary dict ON nl.CountryCode = dict.Alpha2Code
-WHERE nl.Status = 'Pending' or nl.Status = 'Error'
+WHERE (nl.Status = 'Pending' OR nl.Status = 'Error')
 AND NOT EXISTS (
     SELECT 1 FROM dw.Region r WHERE r.CountryCode = dict.Alpha3Code
 );</property>
@@ -4540,7 +4540,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{58542575-F327-49F3-A8B6-4D12DE26AFE4}"
-          SQLTask:SqlStatementSource="SELECT &#xA;    l.Latitude, &#xA;    l.Longitude,&#xA;    COALESCE(&#xA;        MIN(CASE WHEN wd.IsForecast = 1 AND wd.MeasurementTime &lt; GETDATE() THEN wd.MeasurementTime END),&#xA;        &#xA;        DATEADD(hour, 1, MAX(CASE WHEN wd.IsForecast = 0 THEN wd.MeasurementTime END)),&#xA;        &#xA;        CAST(DATEFROMPARTS(YEAR(GETDATE()) - 10, 1, 1) AS DATETIME)&#xA;    ) AS StartDate&#xA;FROM dw.Location l&#xA;LEFT JOIN dw.WeatherData wd ON l.Latitude = wd.Latitude AND l.Longitude = wd.Longitude AND wd.IsCurrent = 1&#xA;WHERE l.IsCurrent = 1&#xA;GROUP BY l.Latitude, l.Longitude&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT &#xA;    Latitude, &#xA;    Longitude,&#xA;    CAST(DATEFROMPARTS(YEAR(GETDATE()) - 10, 1, 1) AS DATETIME) AS StartDate&#xA;FROM meta.NewLocation&#xA;WHERE Status = 'Pending' or Status = 'Error'&#xA;AND NOT EXISTS (&#xA;    SELECT 1 FROM dw.Location l &#xA;    WHERE l.Latitude = meta.NewLocation.Latitude AND l.Longitude = meta.NewLocation.Longitude&#xA;);"
+          SQLTask:SqlStatementSource="SELECT &#xA;    l.Latitude, &#xA;    l.Longitude,&#xA;    COALESCE(&#xA;        MIN(CASE WHEN wd.IsForecast = 1 AND wd.MeasurementTime &lt; GETDATE() THEN wd.MeasurementTime END),&#xA;        &#xA;        DATEADD(hour, 1, MAX(CASE WHEN wd.IsForecast = 0 THEN wd.MeasurementTime END)),&#xA;        &#xA;        CAST(DATEFROMPARTS(YEAR(GETDATE()) - 10, 1, 1) AS DATETIME)&#xA;    ) AS StartDate&#xA;FROM dw.Location l&#xA;LEFT JOIN dw.WeatherData wd ON l.Latitude = wd.Latitude AND l.Longitude = wd.Longitude AND wd.IsCurrent = 1&#xA;WHERE l.IsCurrent = 1&#xA;GROUP BY l.Latitude, l.Longitude&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT &#xA;    Latitude, &#xA;    Longitude,&#xA;    CAST(DATEFROMPARTS(YEAR(GETDATE()) - 10, 1, 1) AS DATETIME) AS StartDate&#xA;FROM meta.NewLocation&#xA;WHERE (Status = 'Pending' OR Status = 'Error')&#xA;AND NOT EXISTS (&#xA;    SELECT 1 FROM dw.Location l &#xA;    WHERE l.Latitude = meta.NewLocation.Latitude AND l.Longitude = meta.NewLocation.Longitude&#xA;);"
           SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
             SQLTask:ResultName="0"

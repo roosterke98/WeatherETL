@@ -240,6 +240,26 @@
                       name="Name"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
+                      refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Locality]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].ExternalColumns[Locality]"
+                      length="200"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Locality]"
+                      name="Locality"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[City]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      length="200"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[City]"
+                      name="City"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
                       refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Latitude]"
                       dataType="numeric"
                       errorOrTruncationOperation="Conversion"
@@ -301,6 +321,16 @@
                       length="100"
                       name="Name" />
                     <externalMetadataColumn
+                      refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].ExternalColumns[Locality]"
+                      dataType="wstr"
+                      length="200"
+                      name="Locality" />
+                    <externalMetadataColumn
+                      refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      dataType="wstr"
+                      length="200"
+                      name="City" />
+                    <externalMetadataColumn
                       refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
                       dataType="numeric"
                       name="Latitude"
@@ -345,6 +375,18 @@
                       length="100"
                       lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Error Output].Columns[Name]"
                       name="Name" />
+                    <outputColumn
+                      refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Error Output].Columns[Locality]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Error Output].Columns[Locality]"
+                      name="Locality" />
+                    <outputColumn
+                      refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Error Output].Columns[City]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Error Output].Columns[City]"
+                      name="City" />
                     <outputColumn
                       refId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Error Output].Columns[Latitude]"
                       dataType="numeric"
@@ -459,6 +501,20 @@
                       externalMetadataColumnId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Name]"
                       lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Name]" />
                     <inputColumn
+                      refId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].Columns[Locality]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Locality"
+                      externalMetadataColumnId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Locality]"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Locality]" />
+                    <inputColumn
+                      refId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="City"
+                      externalMetadataColumnId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[City]" />
+                    <inputColumn
                       refId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].Columns[Latitude]"
                       cachedDataType="numeric"
                       cachedName="Latitude"
@@ -498,6 +554,16 @@
                       dataType="wstr"
                       length="100"
                       name="Name" />
+                    <externalMetadataColumn
+                      refId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Locality]"
+                      dataType="wstr"
+                      length="200"
+                      name="Locality" />
+                    <externalMetadataColumn
+                      refId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      dataType="wstr"
+                      length="200"
+                      name="City" />
                     <externalMetadataColumn
                       refId="Package\LoadDimLocation\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
                       dataType="numeric"
@@ -564,7 +630,7 @@
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dm].[DimLocation] SET [IsActive] = ?,[Name] = ?,[RegionKey] = ? WHERE [Latitude] = ? AND [Longitude] = ?</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dm].[DimLocation] SET [IsActive] = ?,[Name] = ?,[RegionKey] = ?,[Locality] = ?,[City] = ? WHERE [Latitude] = ? AND [Longitude] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -598,7 +664,7 @@
                       cachedName="Latitude"
                       cachedPrecision="9"
                       cachedScale="6"
-                      externalMetadataColumnId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      externalMetadataColumnId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
                       lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Latitude]" />
                     <inputColumn
                       refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].Columns[Longitude]"
@@ -606,7 +672,7 @@
                       cachedName="Longitude"
                       cachedPrecision="9"
                       cachedScale="6"
-                      externalMetadataColumnId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      externalMetadataColumnId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
                       lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Longitude]" />
                     <inputColumn
                       refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].Columns[Name]"
@@ -615,6 +681,20 @@
                       cachedName="Name"
                       externalMetadataColumnId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
                       lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Name]" />
+                    <inputColumn
+                      refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].Columns[Locality]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Locality"
+                      externalMetadataColumnId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Locality]" />
+                    <inputColumn
+                      refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="City"
+                      externalMetadataColumnId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[City]" />
                     <inputColumn
                       refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].Columns[RegionKey]"
                       cachedDataType="i4"
@@ -660,8 +740,32 @@
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      dataType="wstr"
+                      length="200"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      dataType="wstr"
+                      length="200"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
                       dataType="numeric"
-                      name="Param_3"
+                      name="Param_5"
                       precision="9"
                       scale="6">
                       <properties>
@@ -672,9 +776,9 @@
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      refId="Package\LoadDimLocation\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
                       dataType="numeric"
-                      name="Param_4"
+                      name="Param_6"
                       precision="9"
                       scale="6">
                       <properties>
@@ -731,7 +835,7 @@
                   dataType="System.String"
                   description="Specifies the SELECT statement used to create a schema rowset."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [IsActive], [Latitude], [Longitude], [Name], [RegionKey] FROM [dm].[DimLocation]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [IsActive], [Latitude], [Longitude], [Name], [RegionKey], [Locality], [City] FROM [dm].[DimLocation]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
@@ -837,6 +941,34 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
+                      refId="Package\LoadDimLocation\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Locality]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Locality"
+                      externalMetadataColumnId="Package\LoadDimLocation\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Locality]"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[Locality]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadDimLocation\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="City"
+                      externalMetadataColumnId="Package\LoadDimLocation\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[City]"
+                      lineageId="Package\LoadDimLocation\DimLocation.Outputs[OLE DB Source Output].Columns[City]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
                       refId="Package\LoadDimLocation\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[RegionKey]"
                       cachedDataType="i4"
                       cachedName="RegionKey"
@@ -873,6 +1005,16 @@
                       dataType="wstr"
                       length="100"
                       name="Name" />
+                    <externalMetadataColumn
+                      refId="Package\LoadDimLocation\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Locality]"
+                      dataType="wstr"
+                      length="200"
+                      name="Locality" />
+                    <externalMetadataColumn
+                      refId="Package\LoadDimLocation\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[City]"
+                      dataType="wstr"
+                      length="200"
+                      name="City" />
                     <externalMetadataColumn
                       refId="Package\LoadDimLocation\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[RegionKey]"
                       dataType="i4"

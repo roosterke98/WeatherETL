@@ -11,8 +11,8 @@
   DTS:LocaleID="1038"
   DTS:ObjectName="Transform"
   DTS:PackageType="5"
-  DTS:VersionBuild="63"
-  DTS:VersionGUID="{AB627FC6-B3E9-4FF8-87B5-BA90472805B1}">
+  DTS:VersionBuild="64"
+  DTS:VersionGUID="{E46776AA-7DBF-4AD1-B35B-7E59C8ECB904}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -64,7 +64,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{03C767C1-8F5C-4F31-ADD9-6FC174E6AF73}"
-          SQLTask:SqlStatementSource="WITH RankedRegions AS (&#xA;    SELECT &#xA;        nl.Latitude, &#xA;        nl.Longitude, &#xA;        nl.CityName, &#xA;        r.RegionId,&#xA;        -- Ha mégis több találat lenne, válogassunk ki egyet determinisztikusan &#xA;        -- (pl. RegionName szerint ABC sorrendben, vagy adjhatsz saját prioritást is)&#xA;        ROW_NUMBER() OVER (&#xA;            PARTITION BY nl.Latitude, nl.Longitude &#xA;            ORDER BY r.RegionName ASC &#xA;        ) AS rn&#xA;    FROM meta.NewLocation nl&#xA;    LEFT JOIN dw.Region r &#xA;        ON r.Boundary.STIntersects(geography::Point(nl.Latitude, nl.Longitude, 4326)) = 1 &#xA;       AND r.IsCurrent = 1&#xA;    WHERE nl.Status = 'Pending' or nl.Status = 'Error'&#xA;)&#xA;SELECT Latitude, Longitude, CityName, RegionId&#xA;INTO #TempLocations&#xA;FROM RankedRegions&#xA;WHERE rn = 1; -- Csak az első (legjobb) találatot tartjuk meg városonként!&#xA;&#xA;UPDATE d&#xA;SET d.IsCurrent = 0, &#xA;    d.ValidTo = GETDATE()&#xA;FROM dw.Location d&#xA;INNER JOIN #TempLocations t ON d.Latitude = t.Latitude AND d.Longitude = t.Longitude&#xA;WHERE d.IsCurrent = 1&#xA;  AND (d.CityName &lt;&gt; t.CityName OR ISNULL(d.RegionId, -1) &lt;&gt; ISNULL(t.RegionId, -1));&#xA;&#xA;INSERT INTO dw.Location (Latitude, Longitude, CityName, RegionId, ValidFrom, ValidTo, IsCurrent)&#xA;SELECT &#xA;    Latitude, Longitude, CityName, RegionId, GETDATE(), '9999-12-31', 1&#xA;FROM #TempLocations t&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dw.Location d &#xA;    WHERE d.Latitude = t.Latitude AND d.Longitude = t.Longitude AND d.IsCurrent = 1&#xA;);&#xA;&#xA;DROP TABLE #TempLocations;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="WITH RankedRegions AS (&#xA;    SELECT &#xA;        nl.Latitude, &#xA;        nl.Longitude, &#xA;        nl.CityName, &#xA;        nl.Locality, &#xA;        nl.City, &#xA;        r.RegionId,&#xA;        -- Ha mégis több találat lenne, válogassunk ki egyet determinisztikusan &#xA;        -- (pl. RegionName szerint ABC sorrendben, vagy adjhatsz saját prioritást is)&#xA;        ROW_NUMBER() OVER (&#xA;            PARTITION BY nl.Latitude, nl.Longitude &#xA;            ORDER BY r.RegionName ASC &#xA;        ) AS rn&#xA;    FROM meta.NewLocation nl&#xA;    LEFT JOIN dw.Region r &#xA;        ON r.Boundary.STIntersects(geography::Point(nl.Latitude, nl.Longitude, 4326)) = 1 &#xA;       AND r.IsCurrent = 1&#xA;    WHERE nl.Status = 'Pending' or nl.Status = 'Error'&#xA;)&#xA;SELECT Latitude, Longitude, CityName, Locality, City, RegionId&#xA;INTO #TempLocations&#xA;FROM RankedRegions&#xA;WHERE rn = 1; -- Csak az első (legjobb) találatot tartjuk meg városonként!&#xA;&#xA;UPDATE d&#xA;SET d.IsCurrent = 0, &#xA;    d.ValidTo = GETDATE()&#xA;FROM dw.Location d&#xA;INNER JOIN #TempLocations t ON d.Latitude = t.Latitude AND d.Longitude = t.Longitude&#xA;WHERE d.IsCurrent = 1&#xA;  AND (d.CityName &lt;&gt; t.CityName OR ISNULL(d.RegionId, -1) &lt;&gt; ISNULL(t.RegionId, -1)&#xA;       OR ISNULL(d.Locality, N'') &lt;&gt; ISNULL(t.Locality, N'') OR ISNULL(d.City, N'') &lt;&gt; ISNULL(t.City, N''));&#xA;&#xA;INSERT INTO dw.Location (Latitude, Longitude, CityName, Locality, City, RegionId, ValidFrom, ValidTo, IsCurrent)&#xA;SELECT &#xA;    Latitude, Longitude, CityName, Locality, City, RegionId, GETDATE(), '9999-12-31', 1&#xA;FROM #TempLocations t&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dw.Location d &#xA;    WHERE d.Latitude = t.Latitude AND d.Longitude = t.Longitude AND d.IsCurrent = 1&#xA;);&#xA;&#xA;DROP TABLE #TempLocations;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -3233,7 +3233,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{03C767C1-8F5C-4F31-ADD9-6FC174E6AF73}"
-          SQLTask:SqlStatementSource="UPDATE meta.NewLocation &#xA;SET &#xA;    Status = 'Completed', &#xA;    FinishDate = GETDATE()&#xA;WHERE Status = 'Pending' or Status = 'Error';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="UPDATE nl&#xA;SET&#xA;    nl.Status = 'Completed',&#xA;    nl.FinishDate = GETDATE()&#xA;FROM meta.NewLocation nl&#xA;WHERE (nl.Status = 'Pending' OR nl.Status = 'Error')&#xA;  AND EXISTS (&#xA;      SELECT 1&#xA;      FROM dw.Location d&#xA;      WHERE d.Latitude = nl.Latitude&#xA;        AND d.Longitude = nl.Longitude&#xA;        AND d.IsCurrent = 1&#xA;  );" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -3571,54 +3571,26 @@
           Size="241,42"
           Id="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom"
           TopLeft="119.5,107.5" />
-        <EdgeLayout
-          Id="Package\LoadWeatherDataToDW.Paths[OLE DB Source Output]"
-          TopLeft="240,47.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60"
-              Start="0,0"
-              End="0,52.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="132,42"
+          Id="Package\LoadWeatherDataToDW\Union All 1"
+          TopLeft="174,515.5" />
         <NodeLayout
           Size="216,42"
           Id="Package\LoadWeatherDataToDW\Slowly Changing Dimension"
           TopLeft="132,209.5" />
-        <EdgeLayout
-          Id="Package\LoadWeatherDataToDW.Paths[Derived Column Output]"
-          TopLeft="240,149.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60"
-              Start="0,0"
-              End="0,52.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="167,42"
+          Id="Package\LoadWeatherDataToDW\Derived Column 1"
+          TopLeft="156.5,617.5" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\LoadWeatherDataToDW\OLE DB Command"
+          TopLeft="5.5,413.5" />
+        <NodeLayout
+          Size="165,42"
+          Id="Package\LoadWeatherDataToDW\Insert Destination"
+          TopLeft="157.5,719.5" />
         <NodeLayout
           Size="158,42"
           Id="Package\LoadWeatherDataToDW\Derived Column"
@@ -3659,10 +3631,28 @@
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="173,42"
-          Id="Package\LoadWeatherDataToDW\OLE DB Command"
-          TopLeft="5.5,413.5" />
+        <EdgeLayout
+          Id="Package\LoadWeatherDataToDW.Paths[Derived Column Output2]"
+          TopLeft="240,659.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[Derived Column Output1]"
           TopLeft="100,353.5">
@@ -3697,44 +3687,70 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="132,42"
-          Id="Package\LoadWeatherDataToDW\Union All 1"
-          TopLeft="174,515.5" />
         <EdgeLayout
-          Id="Package\LoadWeatherDataToDW.Paths[New Output]"
-          TopLeft="274.666666666667,251.5">
+          Id="Package\LoadWeatherDataToDW.Paths[Derived Column Output]"
+          TopLeft="240,149.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-14,264"
+              EndConnector="0,60"
               Start="0,0"
-              End="-14,256.5">
+              End="0,52.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,127.240755957272" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,127.240755957272"
-                    Point2="0,131.240755957272"
-                    Point3="-4,131.240755957272" />
-                  <mssgle:LineSegment
-                    End="-10,131.240755957272" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-10,131.240755957272"
-                    Point2="-14,131.240755957272"
-                    Point3="-14,135.240755957272" />
-                  <mssgle:LineSegment
-                    End="-14,256.5" />
+                    End="0,52.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-34.09138671875,136.240755957272,54.1827734375,11.43359375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LoadWeatherDataToDW.Paths[Union All Output 1]"
+          TopLeft="240,557.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LoadWeatherDataToDW.Paths[OLE DB Source Output]"
+          TopLeft="240,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -3771,57 +3787,39 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="167,42"
-          Id="Package\LoadWeatherDataToDW\Derived Column 1"
-          TopLeft="156.5,617.5" />
         <EdgeLayout
-          Id="Package\LoadWeatherDataToDW.Paths[Union All Output 1]"
-          TopLeft="240,557.5">
+          Id="Package\LoadWeatherDataToDW.Paths[New Output]"
+          TopLeft="274.666666666667,251.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,60"
+              EndConnector="-14,264"
               Start="0,0"
-              End="0,52.5">
+              End="-14,256.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="165,42"
-          Id="Package\LoadWeatherDataToDW\Insert Destination"
-          TopLeft="157.5,719.5" />
-        <EdgeLayout
-          Id="Package\LoadWeatherDataToDW.Paths[Derived Column Output2]"
-          TopLeft="240,659.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60"
-              Start="0,0"
-              End="0,52.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
+                    End="0,127.240755957272" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,127.240755957272"
+                    Point2="0,131.240755957272"
+                    Point3="-4,131.240755957272" />
                   <mssgle:LineSegment
-                    End="0,52.5" />
+                    End="-10,131.240755957272" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-10,131.240755957272"
+                    Point2="-14,131.240755957272"
+                    Point3="-14,135.240755957272" />
+                  <mssgle:LineSegment
+                    End="-14,256.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-8,18.25,16,16"
+              BoundingBox="-34.09138671875,136.240755957272,54.1827734375,11.43359375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
