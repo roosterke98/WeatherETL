@@ -11,8 +11,8 @@
   DTS:LocaleID="1038"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="34"
-  DTS:VersionGUID="{F9586B31-D624-4613-A813-2E9B9D1E6BDC}">
+  DTS:VersionBuild="39"
+  DTS:VersionGUID="{484658BD-A4CE-4203-BEEB-3516F8A003B4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -68,7 +68,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="EmptyDates"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="0">
+      DTS:ThreadHint="1">
       <DTS:Variables />
       <DTS:EventHandlers>
         <DTS:EventHandler
@@ -116,7 +116,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="IncrementalDates"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="1">
+      DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -961,7 +961,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="LoadDimRegion"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="2">
+      DTS:ThreadHint="3">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -978,7 +978,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="LoadDimTime"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="3">
+      DTS:ThreadHint="4">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -1008,7 +1008,7 @@
       DTS:LocaleID="-1"
       DTS:ObjectName="LoadDimWeatherCondition"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="4">
+      DTS:ThreadHint="2">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -1403,6 +1403,39 @@
                       precision="8"
                       scale="2"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[SurfacePressure]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[SurfacePressure]"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[SurfacePressure]"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[VapourPressureDeficit]"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[VapourPressureDeficit]"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[Evapotranspiration]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[Evapotranspiration]"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[Evapotranspiration]"
+                      name="Evapotranspiration"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1523,6 +1556,24 @@
                       dataType="numeric"
                       name="Visibility"
                       precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[SurfacePressure]"
+                      dataType="numeric"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[Evapotranspiration]"
+                      dataType="numeric"
+                      name="Evapotranspiration"
+                      precision="5"
                       scale="2" />
                   </externalMetadataColumns>
                 </output>
@@ -1669,6 +1720,27 @@
                       lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[Visibility]"
                       name="Visibility"
                       precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[SurfacePressure]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[SurfacePressure]"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[VapourPressureDeficit]"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[Evapotranspiration]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[Evapotranspiration]"
+                      name="Evapotranspiration"
+                      precision="5"
                       scale="2" />
                     <outputColumn
                       refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
@@ -2191,6 +2263,27 @@ where [refTable].[Datetime] = ?</property>
                       cachedPrecision="8"
                       cachedScale="2"
                       lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[Visibility]" />
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Merge Join.Inputs[Merge Join Left Input].Columns[SurfacePressure]"
+                      cachedDataType="numeric"
+                      cachedName="SurfacePressure"
+                      cachedPrecision="6"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[SurfacePressure]" />
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Merge Join.Inputs[Merge Join Left Input].Columns[VapourPressureDeficit]"
+                      cachedDataType="numeric"
+                      cachedName="VapourPressureDeficit"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[VapourPressureDeficit]" />
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Merge Join.Inputs[Merge Join Left Input].Columns[Evapotranspiration]"
+                      cachedDataType="numeric"
+                      cachedName="Evapotranspiration"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[Evapotranspiration]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -2525,6 +2618,51 @@ where [refTable].[Datetime] = ?</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
+                      refId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[SurfacePressure]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[SurfacePressure]"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\LoadFactWeather\Merge Join.Inputs[Merge Join Left Input].Columns[SurfacePressure]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[VapourPressureDeficit]"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\LoadFactWeather\Merge Join.Inputs[Merge Join Left Input].Columns[VapourPressureDeficit]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[Evapotranspiration]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[Evapotranspiration]"
+                      name="Evapotranspiration"
+                      precision="5"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\LoadFactWeather\Merge Join.Inputs[Merge Join Left Input].Columns[Evapotranspiration]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
                       refId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[FactKey]"
                       dataType="i8"
                       lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[FactKey]"
@@ -2579,7 +2717,10 @@ SET
     RelativeHumidity = ?,
     DewPoint = ?,
     CloudCover = ?,
-    Visibility = ?
+    Visibility = ?,
+    SurfacePressure = ?,
+    VapourPressureDeficit = ?,
+    Evapotranspiration = ?
 WHERE FactKey = ?;</property>
                 <property
                   dataType="System.Int32"
@@ -2743,10 +2884,34 @@ WHERE FactKey = ?;</property>
                       externalMetadataColumnId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_17]"
                       lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[Visibility]" />
                     <inputColumn
+                      refId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].Columns[SurfacePressure]"
+                      cachedDataType="numeric"
+                      cachedName="SurfacePressure"
+                      cachedPrecision="6"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_18]"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[SurfacePressure]" />
+                    <inputColumn
+                      refId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].Columns[VapourPressureDeficit]"
+                      cachedDataType="numeric"
+                      cachedName="VapourPressureDeficit"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_19]"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[VapourPressureDeficit]" />
+                    <inputColumn
+                      refId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].Columns[Evapotranspiration]"
+                      cachedDataType="numeric"
+                      cachedName="Evapotranspiration"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_20]"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[Evapotranspiration]" />
+                    <inputColumn
                       refId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].Columns[FactKey]"
                       cachedDataType="i8"
                       cachedName="FactKey"
-                      externalMetadataColumnId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_18]"
+                      externalMetadataColumnId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_21]"
                       lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[FactKey]" />
                   </inputColumns>
                   <externalMetadataColumns
@@ -2983,8 +3148,47 @@ WHERE FactKey = ?;</property>
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_18]"
+                      dataType="numeric"
+                      name="Param_18"
+                      precision="6"
+                      scale="2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_19]"
+                      dataType="numeric"
+                      name="Param_19"
+                      precision="5"
+                      scale="2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_20]"
+                      dataType="numeric"
+                      name="Param_20"
+                      precision="5"
+                      scale="2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_21]"
                       dataType="i8"
-                      name="Param_18">
+                      name="Param_21">
                       <properties>
                         <property
                           dataType="System.Int32"
@@ -3255,6 +3459,30 @@ WHERE FactKey = ?;</property>
                       cachedSortKeyPosition="2"
                       externalMetadataColumnId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TimeKey]"
                       lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[TimeKey]" />
+                    <inputColumn
+                      refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SurfacePressure]"
+                      cachedDataType="numeric"
+                      cachedName="SurfacePressure"
+                      cachedPrecision="6"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SurfacePressure]"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[SurfacePressure]" />
+                    <inputColumn
+                      refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[VapourPressureDeficit]"
+                      cachedDataType="numeric"
+                      cachedName="VapourPressureDeficit"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[VapourPressureDeficit]"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[VapourPressureDeficit]" />
+                    <inputColumn
+                      refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Evapotranspiration]"
+                      cachedDataType="numeric"
+                      cachedName="Evapotranspiration"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Evapotranspiration]"
+                      lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[Evapotranspiration]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -3375,6 +3603,24 @@ WHERE FactKey = ?;</property>
                       dataType="numeric"
                       name="Visibility"
                       precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SurfacePressure]"
+                      dataType="numeric"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Evapotranspiration]"
+                      dataType="numeric"
+                      name="Evapotranspiration"
+                      precision="5"
                       scale="2" />
                   </externalMetadataColumns>
                 </input>
@@ -3849,6 +4095,60 @@ WHERE FactKey = ?;</property>
                           name="NewSortKeyPosition">2</property>
                       </properties>
                     </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Sort.Inputs[Sort Input].Columns[SurfacePressure]"
+                      cachedDataType="numeric"
+                      cachedName="SurfacePressure"
+                      cachedPrecision="6"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[SurfacePressure]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Sort.Inputs[Sort Input].Columns[VapourPressureDeficit]"
+                      cachedDataType="numeric"
+                      cachedName="VapourPressureDeficit"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[VapourPressureDeficit]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Sort.Inputs[Sort Input].Columns[Evapotranspiration]"
+                      cachedDataType="numeric"
+                      cachedName="Evapotranspiration"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[Evapotranspiration]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -4209,6 +4509,51 @@ WHERE FactKey = ?;</property>
                           dataType="System.Int32"
                           description="Specifies the lineage identifier of the input column that is associated with this output column."
                           name="SortColumnId">#{Package\LoadFactWeather\LookupTime.Outputs[Lookup Match Output].Columns[TimeKey]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[SurfacePressure]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[SurfacePressure]"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[SurfacePressure]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[VapourPressureDeficit]"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[VapourPressureDeficit]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[Evapotranspiration]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[Evapotranspiration]"
+                      name="Evapotranspiration"
+                      precision="5"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[Evapotranspiration]}</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -4609,6 +4954,60 @@ WHERE FactKey = ?;</property>
                           name="NewSortKeyPosition">0</property>
                       </properties>
                     </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Sort 1.Inputs[Sort Input].Columns[SurfacePressure]"
+                      cachedDataType="numeric"
+                      cachedName="SurfacePressure"
+                      cachedPrecision="6"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[SurfacePressure]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Sort 1.Inputs[Sort Input].Columns[VapourPressureDeficit]"
+                      cachedDataType="numeric"
+                      cachedName="VapourPressureDeficit"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[VapourPressureDeficit]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\LoadFactWeather\Sort 1.Inputs[Sort Input].Columns[Evapotranspiration]"
+                      cachedDataType="numeric"
+                      cachedName="Evapotranspiration"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[Evapotranspiration]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -4928,6 +5327,51 @@ WHERE FactKey = ?;</property>
                           name="SortColumnId">#{Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[Visibility]}</property>
                       </properties>
                     </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[SurfacePressure]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[SurfacePressure]"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[SurfacePressure]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[VapourPressureDeficit]"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[VapourPressureDeficit]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[Evapotranspiration]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[Evapotranspiration]"
+                      name="Evapotranspiration"
+                      precision="5"
+                      scale="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[Evapotranspiration]}</property>
+                      </properties>
+                    </outputColumn>
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -5228,6 +5672,39 @@ WHERE FactKey = ?;</property>
                       precision="8"
                       scale="2"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[SurfacePressure]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].ExternalColumns[SurfacePressure]"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[SurfacePressure]"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].ExternalColumns[VapourPressureDeficit]"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[VapourPressureDeficit]"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[Evapotranspiration]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].ExternalColumns[Evapotranspiration]"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].Columns[Evapotranspiration]"
+                      name="Evapotranspiration"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -5354,6 +5831,24 @@ WHERE FactKey = ?;</property>
                       dataType="numeric"
                       name="Visibility"
                       precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].ExternalColumns[SurfacePressure]"
+                      dataType="numeric"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].ExternalColumns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Output].ExternalColumns[Evapotranspiration]"
+                      dataType="numeric"
+                      name="Evapotranspiration"
+                      precision="5"
                       scale="2" />
                   </externalMetadataColumns>
                 </output>
@@ -5507,6 +6002,27 @@ WHERE FactKey = ?;</property>
                       lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Error Output].Columns[Visibility]"
                       name="Visibility"
                       precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Error Output].Columns[SurfacePressure]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Error Output].Columns[SurfacePressure]"
+                      name="SurfacePressure"
+                      precision="6"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Error Output].Columns[VapourPressureDeficit]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Error Output].Columns[VapourPressureDeficit]"
+                      name="VapourPressureDeficit"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Error Output].Columns[Evapotranspiration]"
+                      dataType="numeric"
+                      lineageId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Error Output].Columns[Evapotranspiration]"
+                      name="Evapotranspiration"
+                      precision="5"
                       scale="2" />
                     <outputColumn
                       refId="Package\LoadFactWeather\TempFactView.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
@@ -6055,7 +6571,9 @@ WHERE FactKey = ?;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6253,42 +6771,6 @@ WHERE FactKey = ?;</property>
           Id="Package\LoadFactWeather\OLE DB Command"
           TopLeft="1007,514" />
         <EdgeLayout
-          Id="Package\LoadFactWeather.Paths[New Fact Records]"
-          TopLeft="859.5,404">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="230,-100"
-              Start="0,0"
-              End="230,-92.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,-46" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-46"
-                    Point2="0,-50"
-                    Point3="4,-50" />
-                  <mssgle:LineSegment
-                    End="226,-50" />
-                  <mssgle:CubicBezierSegment
-                    Point1="226,-50"
-                    Point2="230,-50"
-                    Point3="230,-54" />
-                  <mssgle:LineSegment
-                    End="230,-92.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="74.902421875,-45,80.19515625,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
           Id="Package\LoadFactWeather.Paths[Merge Join Output]"
           TopLeft="643,423.5">
           <EdgeLayout.Curve>
@@ -6307,9 +6789,7 @@ WHERE FactKey = ?;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6415,9 +6895,7 @@ WHERE FactKey = ?;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6439,9 +6917,7 @@ WHERE FactKey = ?;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6475,9 +6951,7 @@ WHERE FactKey = ?;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6499,8 +6973,42 @@ WHERE FactKey = ?;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\LoadFactWeather.Paths[New Fact Records]"
+          TopLeft="859.5,404">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="230,-100"
+              Start="0,0"
+              End="230,-92.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-46" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-46"
+                    Point2="0,-50"
+                    Point3="4,-50" />
+                  <mssgle:LineSegment
+                    End="226,-50" />
+                  <mssgle:CubicBezierSegment
+                    Point1="226,-50"
+                    Point2="230,-50"
+                    Point3="230,-54" />
+                  <mssgle:LineSegment
+                    End="230,-92.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
+              BoundingBox="74.902421875,-45,80.19515625,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -6552,7 +7060,7 @@ WHERE FactKey = ?;</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:string">false</Value>
+          type="q2:boolean">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -6562,7 +7070,7 @@ WHERE FactKey = ?;</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:string">0</Value>
+          type="q4:int">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6575,7 +7083,7 @@ WHERE FactKey = ?;</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:string">false</Value>
+          type="q2:boolean">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -6585,7 +7093,7 @@ WHERE FactKey = ?;</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:string">0</Value>
+          type="q4:int">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
