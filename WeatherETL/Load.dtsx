@@ -1108,7 +1108,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{446D84D2-8679-4B3A-BF89-C6115546552A}"
-          SQLTask:SqlStatementSource="MERGE INTO dm.DimRegion AS DM&#xA;USING dw.vw_Load_DimRegion AS DW&#xA;    ON DM.CountryCode = DW.CountryCode &#xA;   AND DM.RegionName = DW.RegionName&#xA;WHEN MATCHED THEN &#xA;    UPDATE SET &#xA;        Boundary = DW.Boundary&#xA;WHEN NOT MATCHED THEN &#xA;    INSERT (CountryCode, RegionName, Boundary) &#xA;    VALUES (DW.CountryCode, DW.RegionName, DW.Boundary);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="MERGE INTO dm.DimRegion AS DM&#xA;USING dw.vw_Load_DimRegion AS DW&#xA;    ON DM.CountryCode = DW.CountryCode &#xA;   AND DM.RegionName = DW.RegionName&#xA;WHEN MATCHED THEN &#xA;    UPDATE SET &#xA;        Boundary = DW.Boundary,&#xA;        CountryName = DW.CountryName&#xA;WHEN NOT MATCHED THEN &#xA;    INSERT (CountryCode, CountryName, RegionName, Boundary) &#xA;    VALUES (DW.CountryCode, DW.CountryName, DW.RegionName, DW.Boundary);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
