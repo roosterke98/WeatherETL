@@ -1369,15 +1369,17 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT 
-    nl.QueueId, 
-    dict.Alpha3Code AS CountryCode 
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Országonként egy sor, hogy egy ország térképe egy futásban csak egyszer töltődjön le
+SELECT
+    MIN(nl.QueueId) AS QueueId,
+    dict.Alpha3Code AS CountryCode
 FROM meta.NewLocation nl
 INNER JOIN meta.CountryDictionary dict ON nl.CountryCode = dict.Alpha2Code
 WHERE (nl.Status = 'Pending' OR nl.Status = 'Error')
 AND NOT EXISTS (
     SELECT 1 FROM dw.Region r WHERE r.CountryCode = dict.Alpha3Code
-);</property>
+)
+GROUP BY dict.Alpha3Code;</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
