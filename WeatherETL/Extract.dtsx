@@ -1369,14 +1369,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Országonként egy sor, hogy egy ország térképe egy futásban csak egyszer töltődjön le
-SELECT
-    MIN(nl.QueueId) AS QueueId,
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    MIN(s.QueueId) AS QueueId,
     dict.Alpha3Code AS CountryCode
-FROM meta.NewLocation nl
-INNER JOIN meta.CountryDictionary dict ON nl.CountryCode = dict.Alpha2Code
-WHERE (nl.Status = 'Pending' OR nl.Status = 'Error')
-AND NOT EXISTS (
+FROM stg.Location s
+INNER JOIN meta.CountryDictionary dict ON s.CountryCode = dict.Alpha2Code
+WHERE NOT EXISTS (
     SELECT 1 FROM dw.Region r WHERE r.CountryCode = dict.Alpha3Code
 )
 GROUP BY dict.Alpha3Code;</property>
@@ -4547,7 +4545,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{58542575-F327-49F3-A8B6-4D12DE26AFE4}"
-          SQLTask:SqlStatementSource="SELECT &#xA;    l.Latitude, &#xA;    l.Longitude,&#xA;    COALESCE(&#xA;        MIN(CASE WHEN wd.IsForecast = 1 AND wd.MeasurementTime &lt; GETDATE() THEN wd.MeasurementTime END),&#xA;        &#xA;        DATEADD(hour, 1, MAX(CASE WHEN wd.IsForecast = 0 THEN wd.MeasurementTime END)),&#xA;        &#xA;        CAST(DATEFROMPARTS(YEAR(GETDATE()) - 10, 1, 1) AS DATETIME)&#xA;    ) AS StartDate&#xA;FROM dw.Location l&#xA;LEFT JOIN dw.WeatherData wd ON l.Latitude = wd.Latitude AND l.Longitude = wd.Longitude AND wd.IsCurrent = 1&#xA;WHERE l.IsCurrent = 1&#xA;GROUP BY l.Latitude, l.Longitude&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT &#xA;    Latitude, &#xA;    Longitude,&#xA;    CAST(DATEFROMPARTS(YEAR(GETDATE()) - 10, 1, 1) AS DATETIME) AS StartDate&#xA;FROM meta.NewLocation&#xA;WHERE (Status = 'Pending' OR Status = 'Error')&#xA;AND NOT EXISTS (&#xA;    SELECT 1 FROM dw.Location l &#xA;    WHERE l.Latitude = meta.NewLocation.Latitude AND l.Longitude = meta.NewLocation.Longitude&#xA;);"
+          SQLTask:SqlStatementSource="SELECT &#xA;    l.Latitude, &#xA;    l.Longitude,&#xA;    COALESCE(&#xA;        MIN(CASE WHEN wd.IsForecast = 1 AND wd.MeasurementTime &lt; GETDATE() THEN wd.MeasurementTime END),&#xA;        &#xA;        DATEADD(hour, 1, MAX(CASE WHEN wd.IsForecast = 0 THEN wd.MeasurementTime END)),&#xA;        &#xA;        CAST(DATEFROMPARTS(YEAR(GETDATE()) - 10, 1, 1) AS DATETIME)&#xA;    ) AS StartDate&#xA;FROM dw.Location l&#xA;LEFT JOIN dw.WeatherData wd ON l.Latitude = wd.Latitude AND l.Longitude = wd.Longitude AND wd.IsCurrent = 1&#xA;WHERE l.IsCurrent = 1&#xA;GROUP BY l.Latitude, l.Longitude&#xA;&#xA;UNION ALL&#xA;&#xA;SELECT DISTINCT&#xA;    s.Latitude, &#xA;    s.Longitude,&#xA;    CAST(DATEFROMPARTS(YEAR(GETDATE()) - 10, 1, 1) AS DATETIME) AS StartDate&#xA;FROM stg.Location s&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dw.Location l &#xA;    WHERE l.Latitude = s.Latitude AND l.Longitude = s.Longitude&#xA;);"
           SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
             SQLTask:ResultName="0"
@@ -4573,6 +4571,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\Stage New Locations"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{35B3702A-ACF2-409C-A8D1-1A6F8C31B321}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Stage New Locations"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{58542575-F327-49F3-A8B6-4D12DE26AFE4}"
+          SQLTask:SqlStatementSource="INSERT INTO stg.Location (QueueId, Latitude, Longitude, CountryCode, CityName, Locality, City)&#xA;SELECT QueueId, Latitude, Longitude, CountryCode, CityName, Locality, City&#xA;FROM meta.NewLocation&#xA;WHERE Status = 'Pending' OR Status = 'Error';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\Truncate Stage tables"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -4595,7 +4610,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
       DTS:refId="Package.PrecedenceConstraints[Constraint]"
       DTS:CreationName=""
       DTS:DTSID="{E90D29B3-C74B-4AE5-8C32-5D3029EF4DAD}"
-      DTS:From="Package\Truncate Stage tables"
+      DTS:From="Package\Stage New Locations"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
       DTS:To="Package\ExtractMapData" />
@@ -4603,7 +4618,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
       DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
       DTS:CreationName=""
       DTS:DTSID="{3C58C9AA-1F40-45F9-9F66-5BCF4DB7A96E}"
-      DTS:From="Package\Truncate Stage tables"
+      DTS:From="Package\Stage New Locations"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 1"
       DTS:To="Package\Get Locations and Dates" />
@@ -4623,6 +4638,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 4"
       DTS:To="Package\Foreach Location" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{A1349271-C78A-458F-824D-2F5B35CCB60D}"
+      DTS:From="Package\Truncate Stage tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Stage New Locations" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
     <DTS:EventHandler
@@ -4693,7 +4716,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
               SQLTask:Connection="{58542575-F327-49F3-A8B6-4D12DE26AFE4}"
-              SQLTask:SqlStatementSource="UPDATE meta.NewLocation &#xA;SET &#xA;    Status = 'Error', &#xA;    FinishDate = GETDATE(),&#xA;    ErrorMessage = LEFT(?, 4000)&#xA;WHERE Status = 'Pending';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              SQLTask:SqlStatementSource="UPDATE meta.NewLocation &#xA;SET &#xA;    Status = 'Error', &#xA;    FinishDate = GETDATE(),&#xA;    ErrorMessage = LEFT(?, 4000)&#xA;WHERE Status = 'Pending'&#xA;  AND QueueId IN (SELECT QueueId FROM stg.Location);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"
                 SQLTask:DtsVariableName="System::ErrorDescription"
@@ -4721,7 +4744,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
         <NodeLayout
           Size="158,42"
           Id="Package\ExtractMapData"
-          TopLeft="90.5,124.5" />
+          TopLeft="90.5,184.5" />
         <NodeLayout
           Size="177,42"
           Id="Package\Foreach Location\DelayforOpenMeteo"
@@ -4758,90 +4781,26 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
           PanelSize="246,240"
           Size="246,283"
           Id="Package\Foreach Location"
-          TopLeft="475.5,176.5" />
+          TopLeft="475.5,236.5" />
         <NodeLayout
           Size="209,44"
           Id="Package\Get Locations and Dates"
-          TopLeft="490.5,99.5" />
+          TopLeft="490.5,159.5" />
         <NodeLayout
           Size="200,42"
           Id="Package\Set Region CountryName"
-          TopLeft="72.5000000000001,283" />
+          TopLeft="72.5000000000001,343" />
         <NodeLayout
           Size="186,42"
           Id="Package\Truncate Stage tables"
           TopLeft="296.5,5.5" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="359.833333333333,47.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-190.333333333333,77"
-              Start="0,0"
-              End="-190.333333333333,69.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,27.1940298507463" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,27.1940298507463"
-                    Point2="0,31.1940298507463"
-                    Point3="-4,31.1940298507463" />
-                  <mssgle:LineSegment
-                    End="-186.333333333333,31.1940298507463" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-186.333333333333,31.1940298507463"
-                    Point2="-190.333333333333,31.1940298507463"
-                    Point3="-190.333333333333,35.1940298507463" />
-                  <mssgle:LineSegment
-                    End="-190.333333333333,69.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="419.166666666667,47.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="175.833333333333,52"
-              Start="0,0"
-              End="175.833333333333,44.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,17.0660980810235" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,17.0660980810235"
-                    Point2="0,21.0660980810235"
-                    Point3="4,21.0660980810235" />
-                  <mssgle:LineSegment
-                    End="171.833333333333,21.0660980810235" />
-                  <mssgle:CubicBezierSegment
-                    Point1="171.833333333333,21.0660980810235"
-                    Point2="175.833333333333,21.0660980810235"
-                    Point3="175.833333333333,25.0660980810235" />
-                  <mssgle:LineSegment
-                    End="175.833333333333,44.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Stage New Locations"
+          TopLeft="296.5,70" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="596.75,143.5">
+          TopLeft="596.75,203.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -4863,7 +4822,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAA==]]></arrayElement>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="171,166.5">
+          TopLeft="171,226.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
