@@ -1333,12 +1333,10 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[TimeKey]"
-                      codePage="1250"
-                      dataType="str"
+                      dataType="i4"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[TimeKey]"
-                      length="10"
                       lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[TimeKey]"
                       name="TimeKey"
                       truncationRowDisposition="FailComponent" />
@@ -1587,9 +1585,7 @@
                       name="FactKey" />
                     <externalMetadataColumn
                       refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[TimeKey]"
-                      codePage="1250"
-                      dataType="str"
-                      length="10"
+                      dataType="i4"
                       name="TimeKey" />
                     <externalMetadataColumn
                       refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].ExternalColumns[LocationKey]"
@@ -1731,9 +1727,7 @@
                       name="FactKey" />
                     <outputColumn
                       refId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[TimeKey]"
-                      codePage="1250"
-                      dataType="str"
-                      length="10"
+                      dataType="i4"
                       lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Error Output].Columns[TimeKey]"
                       name="TimeKey" />
                     <outputColumn
@@ -2130,7 +2124,7 @@ where [refTable].[Datetime] = ?</property>
                 <property
                   dataType="System.String"
                   description="Indicates whether to reference metadata in an XML format."
-                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="TimeKey" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1250"/&gt;&lt;referenceColumn name="Datetime" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Date" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Year" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Month" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Day" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Hour" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="TimeKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Datetime" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Date" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Year" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Month" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Day" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Hour" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                 <property
                   containsID="true"
                   dataType="System.String"
@@ -2188,10 +2182,8 @@ where [refTable].[Datetime] = ?</property>
                   <outputColumns>
                     <outputColumn
                       refId="Package\LoadFactWeather\LookupTime.Outputs[Lookup Match Output].Columns[TimeKey]"
-                      codePage="1250"
-                      dataType="str"
+                      dataType="i4"
                       errorOrTruncationOperation="Copy Column"
-                      length="10"
                       lineageId="Package\LoadFactWeather\LookupTime.Outputs[Lookup Match Output].Columns[TimeKey]"
                       name="TimeKey"
                       truncationRowDisposition="FailComponent">
@@ -2277,9 +2269,7 @@ where [refTable].[Datetime] = ?</property>
                       lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[LocationKey]" />
                     <inputColumn
                       refId="Package\LoadFactWeather\Merge Join.Inputs[Merge Join Left Input].Columns[TimeKey]"
-                      cachedCodepage="1250"
-                      cachedDataType="str"
-                      cachedLength="10"
+                      cachedDataType="i4"
                       cachedName="TimeKey"
                       cachedSortKeyPosition="2"
                       lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[TimeKey]" />
@@ -2436,9 +2426,7 @@ where [refTable].[Datetime] = ?</property>
                   <inputColumns>
                     <inputColumn
                       refId="Package\LoadFactWeather\Merge Join.Inputs[Merge Join Right Input].Columns[TimeKey]"
-                      cachedCodepage="1250"
-                      cachedDataType="str"
-                      cachedLength="10"
+                      cachedDataType="i4"
                       cachedName="TimeKey"
                       cachedSortKeyPosition="2"
                       lineageId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[TimeKey]" />
@@ -2745,9 +2733,7 @@ where [refTable].[Datetime] = ?</property>
                     </outputColumn>
                     <outputColumn
                       refId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[TimeKey]"
-                      codePage="1250"
-                      dataType="str"
-                      length="10"
+                      dataType="i4"
                       lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[TimeKey]"
                       name="TimeKey"
                       sortKeyPosition="2">
@@ -3594,9 +3580,7 @@ WHERE FactKey = ?;</property>
                       lineageId="Package\LoadFactWeather\Merge Join.Outputs[Merge Join Output].Columns[LocationKey]" />
                     <inputColumn
                       refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TimeKey]"
-                      cachedCodepage="1250"
-                      cachedDataType="str"
-                      cachedLength="10"
+                      cachedDataType="i4"
                       cachedName="TimeKey"
                       cachedSortKeyPosition="2"
                       externalMetadataColumnId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TimeKey]"
@@ -3634,9 +3618,7 @@ WHERE FactKey = ?;</property>
                       name="FactKey" />
                     <externalMetadataColumn
                       refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TimeKey]"
-                      codePage="1250"
-                      dataType="str"
-                      length="10"
+                      dataType="i4"
                       name="TimeKey" />
                     <externalMetadataColumn
                       refId="Package\LoadFactWeather\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LocationKey]"
@@ -4221,9 +4203,7 @@ WHERE FactKey = ?;</property>
                     </inputColumn>
                     <inputColumn
                       refId="Package\LoadFactWeather\Sort.Inputs[Sort Input].Columns[TimeKey]"
-                      cachedCodepage="1250"
-                      cachedDataType="str"
-                      cachedLength="10"
+                      cachedDataType="i4"
                       cachedName="TimeKey"
                       lineageId="Package\LoadFactWeather\LookupTime.Outputs[Lookup Match Output].Columns[TimeKey]">
                       <properties>
@@ -4639,9 +4619,7 @@ WHERE FactKey = ?;</property>
                     </outputColumn>
                     <outputColumn
                       refId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[TimeKey]"
-                      codePage="1250"
-                      dataType="str"
-                      length="10"
+                      dataType="i4"
                       lineageId="Package\LoadFactWeather\Sort.Outputs[Sort Output].Columns[TimeKey]"
                       name="TimeKey"
                       sortKeyPosition="2">
@@ -4744,9 +4722,7 @@ WHERE FactKey = ?;</property>
                     </inputColumn>
                     <inputColumn
                       refId="Package\LoadFactWeather\Sort 1.Inputs[Sort Input].Columns[TimeKey]"
-                      cachedCodepage="1250"
-                      cachedDataType="str"
-                      cachedLength="10"
+                      cachedDataType="i4"
                       cachedName="TimeKey"
                       lineageId="Package\LoadFactWeather\FactWeather.Outputs[OLE DB Source Output].Columns[TimeKey]">
                       <properties>
@@ -5175,9 +5151,7 @@ WHERE FactKey = ?;</property>
                     </outputColumn>
                     <outputColumn
                       refId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[TimeKey]"
-                      codePage="1250"
-                      dataType="str"
-                      length="10"
+                      dataType="i4"
                       lineageId="Package\LoadFactWeather\Sort 1.Outputs[Sort Output].Columns[TimeKey]"
                       name="TimeKey"
                       sortKeyPosition="2">
