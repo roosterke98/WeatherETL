@@ -11,8 +11,8 @@
   DTS:LocaleID="1038"
   DTS:ObjectName="Transform"
   DTS:PackageType="5"
-  DTS:VersionBuild="66"
-  DTS:VersionGUID="{AC2F99A8-E7EB-4471-9CD9-267611C49972}">
+  DTS:VersionBuild="73"
+  DTS:VersionGUID="{9676AB35-C3A9-4893-85E3-826A9FAC6424}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -63,161 +63,11 @@
           version="1">
           <components>
             <component
-              refId="Package\LoadWeatherDataToDW\Derived Column"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Derived Column"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\LoadWeatherDataToDW\Derived Column.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\LoadWeatherDataToDW\Derived Column.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Output].Columns[ValidTo]"
-                      dataType="dbTimeStamp2"
-                      description="ValidTo"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Output].Columns[ValidTo]"
-                      name="ValidTo"
-                      scale="7"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_DBTIMESTAMP2,7)(@[System::StartTime])</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_DBTIMESTAMP2,7)(@[System::StartTime])</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\LoadWeatherDataToDW\Derived Column.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\LoadWeatherDataToDW\Derived Column 1"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Derived Column 1"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\LoadWeatherDataToDW\Derived Column 1.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\LoadWeatherDataToDW\Derived Column 1.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Output].Columns[ValidFrom]"
-                      dataType="dbTimeStamp2"
-                      description="ValidFrom"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Output].Columns[ValidFrom]"
-                      name="ValidFrom"
-                      scale="7"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">(DT_DBTIMESTAMP2,7)(@[System::StartTime])</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">(DT_DBTIMESTAMP2,7)(@[System::StartTime])</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\LoadWeatherDataToDW\Derived Column 1.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\LoadWeatherDataToDW\Insert Destination"
+              refId="Package\LoadWeatherDataToDW\LoadToDW"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="Insert Destination"
+              name="LoadToDW"
               usesDispositions="true"
               version="4">
               <properties>
@@ -270,7 +120,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\LoadWeatherDataToDW\Insert Destination.Connections[OleDbConnection]"
+                  refId="Package\LoadWeatherDataToDW\LoadToDW.Connections[OleDbConnection]"
                   connectionManagerID="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLDEV.Weather]"
                   connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BEMSCMB\SQLDEV.Weather]"
                   description="The OLE DB runtime connection used to access the database."
@@ -278,371 +128,371 @@
               </connections>
               <inputs>
                 <input
-                  refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[Latitude]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[Latitude]"
                       cachedDataType="numeric"
                       cachedName="Latitude"
                       cachedPrecision="9"
                       cachedScale="6"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[Latitude]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[Longitude]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[Longitude]"
                       cachedDataType="numeric"
                       cachedName="Longitude"
                       cachedPrecision="9"
                       cachedScale="6"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[Longitude]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[MeasurementTime]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[MeasurementTime]"
                       cachedDataType="dbTimeStamp"
                       cachedName="MeasurementTime"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[MeasurementTime]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[MeasurementTime]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[MeasurementTime]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[Temperature]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[Temperature]"
                       cachedDataType="numeric"
                       cachedName="Temperature"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Temperature]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Temperature]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[Temperature]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[ApparentTemperature]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[ApparentTemperature]"
                       cachedDataType="numeric"
                       cachedName="ApparentTemperature"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ApparentTemperature]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[ApparentTemperature]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[ApparentTemperature]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[Precipitation]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[Precipitation]"
                       cachedDataType="numeric"
                       cachedName="Precipitation"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Precipitation]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Precipitation]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[Precipitation]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[PrecipitationProbability]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[PrecipitationProbability]"
                       cachedDataType="numeric"
                       cachedName="PrecipitationProbability"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrecipitationProbability]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[PrecipitationProbability]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[PrecipitationProbability]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[Rain]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[Rain]"
                       cachedDataType="numeric"
                       cachedName="Rain"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Rain]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Rain]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[Rain]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[Snowfall]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[Snowfall]"
                       cachedDataType="numeric"
                       cachedName="Snowfall"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Snowfall]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Snowfall]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[Snowfall]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[WindDirection]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[WindDirection]"
                       cachedDataType="numeric"
                       cachedName="WindDirection"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindDirection]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WindDirection]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[WindDirection]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[WindSpeed]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[WindSpeed]"
                       cachedDataType="numeric"
                       cachedName="WindSpeed"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindSpeed]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WindSpeed]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[WindSpeed]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[WindGusts]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[WindGusts]"
                       cachedDataType="numeric"
                       cachedName="WindGusts"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindGusts]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WindGusts]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[WindGusts]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[DirectNormalIrradiance]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[DirectNormalIrradiance]"
                       cachedDataType="numeric"
                       cachedName="DirectNormalIrradiance"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DirectNormalIrradiance]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[DirectNormalIrradiance]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[DirectNormalIrradiance]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[DiffuseHorizontalIrradiance]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[DiffuseHorizontalIrradiance]"
                       cachedDataType="numeric"
                       cachedName="DiffuseHorizontalIrradiance"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiffuseHorizontalIrradiance]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[DiffuseHorizontalIrradiance]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[DiffuseHorizontalIrradiance]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[ShortwaveRadiation]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[ShortwaveRadiation]"
                       cachedDataType="numeric"
                       cachedName="ShortwaveRadiation"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShortwaveRadiation]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[ShortwaveRadiation]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[ShortwaveRadiation]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[RelativeHumidity]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[RelativeHumidity]"
                       cachedDataType="numeric"
                       cachedName="RelativeHumidity"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[RelativeHumidity]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[RelativeHumidity]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[RelativeHumidity]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[DewPoint]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[DewPoint]"
                       cachedDataType="numeric"
                       cachedName="DewPoint"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DewPoint]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[DewPoint]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[DewPoint]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[CloudCover]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[CloudCover]"
                       cachedDataType="numeric"
                       cachedName="CloudCover"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CloudCover]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[CloudCover]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[CloudCover]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[Visibility]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[Visibility]"
                       cachedDataType="numeric"
                       cachedName="Visibility"
                       cachedPrecision="8"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Visibility]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Visibility]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[Visibility]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[WeatherCondition]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[WeatherCondition]"
                       cachedDataType="i4"
                       cachedName="WeatherCondition"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WeatherCondition]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WeatherCondition]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[WeatherCondition]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[IsForecast]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[IsForecast]"
                       cachedDataType="bool"
                       cachedName="IsForecast"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsForecast]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[IsForecast]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[IsForecast]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[LoadTimeStamp]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[LoadTimeStamp]"
                       cachedDataType="dbTimeStamp"
                       cachedName="LoadTimeStamp"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadTimeStamp]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[LoadTimeStamp]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[LoadTimeStamp]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[ValidFrom]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[ValidFrom]"
                       cachedDataType="dbTimeStamp2"
                       cachedName="ValidFrom"
                       cachedScale="7"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ValidFrom]"
-                      lineageId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Output].Columns[ValidFrom]" />
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[ValidFrom]"
+                      lineageId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Output].Columns[ValidFrom]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[SurfacePressure]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[SurfacePressure]"
                       cachedDataType="numeric"
                       cachedName="SurfacePressure"
                       cachedPrecision="6"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SurfacePressure]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[SurfacePressure]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[SurfacePressure]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[VapourPressureDeficit]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[VapourPressureDeficit]"
                       cachedDataType="numeric"
                       cachedName="VapourPressureDeficit"
                       cachedPrecision="5"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[VapourPressureDeficit]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[VapourPressureDeficit]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[VapourPressureDeficit]" />
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].Columns[Evapotranspiration]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].Columns[Evapotranspiration]"
                       cachedDataType="numeric"
                       cachedName="Evapotranspiration"
                       cachedPrecision="5"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Evapotranspiration]"
+                      externalMetadataColumnId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Evapotranspiration]"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[Evapotranspiration]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WeatherDataId]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WeatherDataId]"
                       dataType="i8"
                       name="WeatherDataId" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
                       dataType="numeric"
                       name="Latitude"
                       precision="9"
                       scale="6" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
                       dataType="numeric"
                       name="Longitude"
                       precision="9"
                       scale="6" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[MeasurementTime]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[MeasurementTime]"
                       dataType="dbTimeStamp"
                       name="MeasurementTime" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Temperature]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Temperature]"
                       dataType="numeric"
                       name="Temperature"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ApparentTemperature]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[ApparentTemperature]"
                       dataType="numeric"
                       name="ApparentTemperature"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Precipitation]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Precipitation]"
                       dataType="numeric"
                       name="Precipitation"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[PrecipitationProbability]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[PrecipitationProbability]"
                       dataType="numeric"
                       name="PrecipitationProbability"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Rain]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Rain]"
                       dataType="numeric"
                       name="Rain"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Snowfall]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Snowfall]"
                       dataType="numeric"
                       name="Snowfall"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindDirection]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WindDirection]"
                       dataType="numeric"
                       name="WindDirection"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindSpeed]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WindSpeed]"
                       dataType="numeric"
                       name="WindSpeed"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WindGusts]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WindGusts]"
                       dataType="numeric"
                       name="WindGusts"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DirectNormalIrradiance]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[DirectNormalIrradiance]"
                       dataType="numeric"
                       name="DirectNormalIrradiance"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiffuseHorizontalIrradiance]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[DiffuseHorizontalIrradiance]"
                       dataType="numeric"
                       name="DiffuseHorizontalIrradiance"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShortwaveRadiation]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[ShortwaveRadiation]"
                       dataType="numeric"
                       name="ShortwaveRadiation"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[RelativeHumidity]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[RelativeHumidity]"
                       dataType="numeric"
                       name="RelativeHumidity"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DewPoint]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[DewPoint]"
                       dataType="numeric"
                       name="DewPoint"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CloudCover]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[CloudCover]"
                       dataType="numeric"
                       name="CloudCover"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Visibility]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Visibility]"
                       dataType="numeric"
                       name="Visibility"
                       precision="8"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[WeatherCondition]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[WeatherCondition]"
                       dataType="i4"
                       name="WeatherCondition" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsForecast]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[IsForecast]"
                       dataType="bool"
                       name="IsForecast" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadTimeStamp]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[LoadTimeStamp]"
                       dataType="dbTimeStamp2"
                       name="LoadTimeStamp"
                       scale="7" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ValidFrom]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[ValidFrom]"
                       dataType="dbTimeStamp2"
                       name="ValidFrom"
                       scale="7" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ValidTo]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[ValidTo]"
                       dataType="dbTimeStamp2"
                       name="ValidTo"
                       scale="7" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
                       dataType="bool"
                       name="IsCurrent" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[SurfacePressure]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[SurfacePressure]"
                       dataType="numeric"
                       name="SurfacePressure"
                       precision="6"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[VapourPressureDeficit]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[VapourPressureDeficit]"
                       dataType="numeric"
                       name="VapourPressureDeficit"
                       precision="5"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Evapotranspiration]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input].ExternalColumns[Evapotranspiration]"
                       dataType="numeric"
                       name="Evapotranspiration"
                       precision="5"
@@ -652,22 +502,22 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\LoadWeatherDataToDW\Insert Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\LoadWeatherDataToDW\LoadToDW.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\LoadWeatherDataToDW\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\LoadWeatherDataToDW\LoadToDW.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\LoadWeatherDataToDW\LoadToDW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\LoadWeatherDataToDW\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\LoadWeatherDataToDW\LoadToDW.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -693,7 +543,7 @@
                   description="The SQL command to be executed."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dw].[WeatherData] SET [ValidTo] = ?, [IsCurrent] = 0 WHERE [Latitude] = ? AND [Longitude] = ? AND [MeasurementTime] = ? AND [ValidTo] = '9999-12-31'</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dw].[WeatherData] SET [ValidTo] = ?, [IsCurrent] = 0 WHERE [Latitude] = ? AND [Longitude] = ? AND [MeasurementTime] = ? AND [IsCurrent] = 1</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -743,7 +593,7 @@
                       cachedName="ValidTo"
                       cachedScale="7"
                       externalMetadataColumnId="Package\LoadWeatherDataToDW\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
-                      lineageId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Output].Columns[ValidTo]" />
+                      lineageId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Output].Columns[ValidTo]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -847,7 +697,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
-                  name="CurrentRowWhere">[ValidFrom] IS NOT NULL AND [ValidTo] = '9999-12-31'</property>
+                  name="CurrentRowWhere">[IsCurrent] = 1</property>
                 <property
                   dataType="System.Boolean"
                   description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
@@ -986,7 +836,7 @@
                       cachedDataType="bool"
                       cachedName="IsForecast"
                       externalMetadataColumnId="Package\LoadWeatherDataToDW\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[IsForecast]"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[IsForecast]">
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[IsForecast]">
                       <properties>
                         <property
                           dataType="System.Int32"
@@ -2058,20 +1908,20 @@
               </outputs>
             </component>
             <component
-              refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom"
+              refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Timestamp,IsForecast,ValidFrom"
+              name="Timestamp,IsForecast"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Inputs[Derived Column Input]"
+                  refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Inputs[Derived Column Input].Columns[MeasurementTime]"
+                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Inputs[Derived Column Input].Columns[MeasurementTime]"
                       cachedDataType="dbTimeStamp"
                       cachedName="MeasurementTime"
                       lineageId="Package\LoadWeatherDataToDW\StageWeatherData.Outputs[OLE DB Source Output].Columns[MeasurementTime]" />
@@ -2081,18 +1931,18 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output]"
+                  refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[IsForecast]"
+                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[IsForecast]"
                       dataType="bool"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[IsForecast]"
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[IsForecast]"
                       name="IsForecast"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -2110,34 +1960,12 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[LoadTimeStamp]"
+                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[LoadTimeStamp]"
                       dataType="dbTimeStamp"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[LoadTimeStamp]"
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[LoadTimeStamp]"
                       name="LoadTimeStamp"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">[GETDATE]()</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">GETDATE()</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[ValidFrom]"
-                      dataType="dbTimeStamp"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[ValidFrom]"
-                      name="ValidFrom"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -2157,23 +1985,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Error Output]"
+                  refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -2538,7 +2366,7 @@
                       refId="Package\LoadWeatherDataToDW\Union All 1.Inputs[Union All Input 1].Columns[IsForecast]"
                       cachedDataType="bool"
                       cachedName="IsForecast"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[IsForecast]">
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[IsForecast]">
                       <properties>
                         <property
                           containsID="true"
@@ -2551,26 +2379,13 @@
                       refId="Package\LoadWeatherDataToDW\Union All 1.Inputs[Union All Input 1].Columns[LoadTimeStamp]"
                       cachedDataType="dbTimeStamp"
                       cachedName="LoadTimeStamp"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[LoadTimeStamp]">
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[LoadTimeStamp]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
                           name="OutputColumnLineageID">#{Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[LoadTimeStamp]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Union All 1.Inputs[Union All Input 1].Columns[ValidFrom]"
-                      cachedDataType="dbTimeStamp"
-                      cachedName="ValidFrom"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[ValidFrom]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[ValidFrom]}</property>
                       </properties>
                     </inputColumn>
                   </inputColumns>
@@ -2926,7 +2741,7 @@
                       refId="Package\LoadWeatherDataToDW\Union All 1.Inputs[Union All Input 2].Columns[IsForecast]"
                       cachedDataType="bool"
                       cachedName="IsForecast"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[IsForecast]">
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[IsForecast]">
                       <properties>
                         <property
                           containsID="true"
@@ -2939,26 +2754,13 @@
                       refId="Package\LoadWeatherDataToDW\Union All 1.Inputs[Union All Input 2].Columns[LoadTimeStamp]"
                       cachedDataType="dbTimeStamp"
                       cachedName="LoadTimeStamp"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[LoadTimeStamp]">
+                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output].Columns[LoadTimeStamp]">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
                           description="Output column lineage ID"
                           name="OutputColumnLineageID">#{Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[LoadTimeStamp]}</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\LoadWeatherDataToDW\Union All 1.Inputs[Union All Input 2].Columns[ValidFrom]"
-                      cachedDataType="dbTimeStamp"
-                      cachedName="ValidFrom"
-                      lineageId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output].Columns[ValidFrom]">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Output column lineage ID"
-                          name="OutputColumnLineageID">#{Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[ValidFrom]}</property>
                       </properties>
                     </inputColumn>
                   </inputColumns>
@@ -3144,11 +2946,156 @@
                       dataType="dbTimeStamp"
                       lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[LoadTimeStamp]"
                       name="LoadTimeStamp" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LoadWeatherDataToDW\ValidFrom"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="ValidFrom"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\LoadWeatherDataToDW\ValidFrom.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\LoadWeatherDataToDW\ValidFrom.Inputs[Derived Column Input]">
+                  <outputColumns>
                     <outputColumn
-                      refId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[ValidFrom]"
-                      dataType="dbTimeStamp"
-                      lineageId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1].Columns[ValidFrom]"
-                      name="ValidFrom" />
+                      refId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Output].Columns[ValidFrom]"
+                      dataType="dbTimeStamp2"
+                      description="ValidFrom"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Output].Columns[ValidFrom]"
+                      name="ValidFrom"
+                      scale="7"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP2,7)(@[System::StartTime])</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP2,7)(@[System::StartTime])</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\LoadWeatherDataToDW\ValidFrom.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\LoadWeatherDataToDW\ValidTo"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="ValidTo"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\LoadWeatherDataToDW\ValidTo.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\LoadWeatherDataToDW\ValidTo.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Output].Columns[ValidTo]"
+                      dataType="dbTimeStamp2"
+                      description="ValidTo"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Output].Columns[ValidTo]"
+                      name="ValidTo"
+                      scale="7"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP2,7)(@[System::StartTime])</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP2,7)(@[System::StartTime])</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\LoadWeatherDataToDW\ValidTo.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -3160,20 +3107,20 @@
               refId="Package\LoadWeatherDataToDW.Paths[Derived Column Output]"
               endId="Package\LoadWeatherDataToDW\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
               name="Derived Column Output"
-              startId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Outputs[Derived Column Output]" />
+              startId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Outputs[Derived Column Output]" />
             <path
               refId="Package\LoadWeatherDataToDW.Paths[Derived Column Output1]"
               endId="Package\LoadWeatherDataToDW\OLE DB Command.Inputs[OLE DB Command Input]"
               name="Derived Column Output"
-              startId="Package\LoadWeatherDataToDW\Derived Column.Outputs[Derived Column Output]" />
+              startId="Package\LoadWeatherDataToDW\ValidTo.Outputs[Derived Column Output]" />
             <path
               refId="Package\LoadWeatherDataToDW.Paths[Derived Column Output2]"
-              endId="Package\LoadWeatherDataToDW\Insert Destination.Inputs[OLE DB Destination Input]"
+              endId="Package\LoadWeatherDataToDW\LoadToDW.Inputs[OLE DB Destination Input]"
               name="Derived Column Output"
-              startId="Package\LoadWeatherDataToDW\Derived Column 1.Outputs[Derived Column Output]" />
+              startId="Package\LoadWeatherDataToDW\ValidFrom.Outputs[Derived Column Output]" />
             <path
               refId="Package\LoadWeatherDataToDW.Paths[Historical Attribute Inserts Output]"
-              endId="Package\LoadWeatherDataToDW\Derived Column.Inputs[Derived Column Input]"
+              endId="Package\LoadWeatherDataToDW\ValidTo.Inputs[Derived Column Input]"
               name="Historical Attribute Inserts Output"
               startId="Package\LoadWeatherDataToDW\Slowly Changing Dimension.Outputs[Historical Attribute Inserts Output]" />
             <path
@@ -3188,12 +3135,12 @@
               startId="Package\LoadWeatherDataToDW\OLE DB Command.Outputs[OLE DB Command Output]" />
             <path
               refId="Package\LoadWeatherDataToDW.Paths[OLE DB Source Output]"
-              endId="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom.Inputs[Derived Column Input]"
+              endId="Package\LoadWeatherDataToDW\Timestamp,IsForecast.Inputs[Derived Column Input]"
               name="OLE DB Source Output"
               startId="Package\LoadWeatherDataToDW\StageWeatherData.Outputs[OLE DB Source Output]" />
             <path
               refId="Package\LoadWeatherDataToDW.Paths[Union All Output 1]"
-              endId="Package\LoadWeatherDataToDW\Derived Column 1.Inputs[Derived Column Input]"
+              endId="Package\LoadWeatherDataToDW\ValidFrom.Inputs[Derived Column Input]"
               name="Union All Output 1"
               startId="Package\LoadWeatherDataToDW\Union All 1.Outputs[Union All Output 1]" />
           </paths>
@@ -3359,45 +3306,45 @@
         <NodeLayout
           Size="182,42"
           Id="Package\LoadLocationsToDW"
-          TopLeft="522,181" />
+          TopLeft="337.5,121.5" />
         <NodeLayout
           Size="199,42"
           Id="Package\LoadWeatherDataToDW"
-          TopLeft="213,104" />
+          TopLeft="23,23.5" />
         <NodeLayout
           Size="170,42"
           Id="Package\MetaStatusUpdate"
-          TopLeft="458,323" />
+          TopLeft="259.5,231.5" />
         <NodeLayout
           Size="240,42"
           Id="Package\TransformWKTtoGeopgrahyData"
-          TopLeft="493,86" />
+          TopLeft="301.5,22.5" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="312.5,146">
+          TopLeft="122.5,65.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="203.5,177"
+              EndConnector="195,166"
               Start="0,0"
-              End="203.5,169.5">
+              End="195,158.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,101.20979020979" />
+                    End="0,94.6713286713287" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,101.20979020979"
-                    Point2="0,105.20979020979"
-                    Point3="4,105.20979020979" />
+                    Point1="0,94.6713286713287"
+                    Point2="0,98.6713286713287"
+                    Point3="4,98.6713286713287" />
                   <mssgle:LineSegment
-                    End="199.5,105.20979020979" />
+                    End="191,98.6713286713287" />
                   <mssgle:CubicBezierSegment
-                    Point1="199.5,105.20979020979"
-                    Point2="203.5,105.20979020979"
-                    Point3="203.5,109.20979020979" />
+                    Point1="191,98.6713286713287"
+                    Point2="195,98.6713286713287"
+                    Point3="195,102.671328671329" />
                   <mssgle:LineSegment
-                    End="203.5,169.5" />
+                    End="195,158.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3408,18 +3355,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="613,128">
+          TopLeft="425,64.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,53"
+              EndConnector="0,57"
               Start="0,0"
-              End="0,45.5">
+              End="0,49.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,45.5" />
+                    End="0,49.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3430,30 +3377,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="613,223">
+          TopLeft="428.5,163.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-43,100"
+              EndConnector="-57,68"
               Start="0,0"
-              End="-43,92.5">
+              End="-57,60.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,55.4405594405594" />
+                    End="0,36.4195804195804" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,55.4405594405594"
-                    Point2="0,59.4405594405594"
-                    Point3="-4,59.4405594405594" />
+                    Point1="0,36.4195804195804"
+                    Point2="0,40.4195804195804"
+                    Point3="-4,40.4195804195804" />
                   <mssgle:LineSegment
-                    End="-39,59.4405594405594" />
+                    End="-53,40.4195804195804" />
                   <mssgle:CubicBezierSegment
-                    Point1="-39,59.4405594405594"
-                    Point2="-43,59.4405594405594"
-                    Point3="-43,63.4405594405594" />
+                    Point1="-53,40.4195804195804"
+                    Point2="-57,40.4195804195804"
+                    Point3="-57,44.4195804195804" />
                   <mssgle:LineSegment
-                    End="-43,92.5" />
+                    End="-57,60.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3477,7 +3424,7 @@
         <NodeLayout
           Size="175,42"
           Id="Package.EventHandlers[OnError]\Transform ErrorLog"
-          TopLeft="555,176" />
+          TopLeft="555,175" />
       </GraphLayout>
     </LayoutInfo>
   </DtsEventHandler>
@@ -3489,85 +3436,97 @@
         <NodeLayout
           Size="173,42"
           Id="Package\LoadWeatherDataToDW\StageWeatherData"
-          TopLeft="153.5,5.5" />
+          TopLeft="18.5,18.5" />
         <NodeLayout
-          Size="241,42"
-          Id="Package\LoadWeatherDataToDW\Timestamp,IsForecast,ValidFrom"
-          TopLeft="119.5,107.5" />
+          Size="188,42"
+          Id="Package\LoadWeatherDataToDW\Timestamp,IsForecast"
+          TopLeft="216.5,17.5" />
         <NodeLayout
           Size="132,42"
           Id="Package\LoadWeatherDataToDW\Union All 1"
-          TopLeft="174,515.5" />
+          TopLeft="567,294.5" />
         <NodeLayout
           Size="216,42"
           Id="Package\LoadWeatherDataToDW\Slowly Changing Dimension"
-          TopLeft="132,209.5" />
+          TopLeft="481,19.5" />
         <NodeLayout
-          Size="167,42"
-          Id="Package\LoadWeatherDataToDW\Derived Column 1"
-          TopLeft="156.5,617.5" />
+          Size="129,42"
+          Id="Package\LoadWeatherDataToDW\ValidFrom"
+          TopLeft="474.5,386.5" />
         <NodeLayout
           Size="173,42"
           Id="Package\LoadWeatherDataToDW\OLE DB Command"
-          TopLeft="5.5,413.5" />
+          TopLeft="349.5,204.5" />
         <NodeLayout
-          Size="165,42"
-          Id="Package\LoadWeatherDataToDW\Insert Destination"
-          TopLeft="157.5,719.5" />
+          Size="135,42"
+          Id="Package\LoadWeatherDataToDW\LoadToDW"
+          TopLeft="463.5,456.5" />
         <NodeLayout
-          Size="158,42"
-          Id="Package\LoadWeatherDataToDW\Derived Column"
-          TopLeft="21,311.5" />
+          Size="116,42"
+          Id="Package\LoadWeatherDataToDW\ValidTo"
+          TopLeft="362,128.5" />
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[Historical Attribute Inserts Output]"
-          TopLeft="205.333333333333,251.5">
+          TopLeft="554.333333333333,61.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-105.333333333333,60.0000000000001"
+              EndConnector="-134.333333333333,67"
               Start="0,0"
-              End="-105.333333333333,52.5000000000001">
+              End="-134.333333333333,59.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.264705882353" />
+                    End="0,23.0955882352941" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,20.264705882353"
-                    Point2="0,24.264705882353"
-                    Point3="-4,24.264705882353" />
+                    Point1="0,23.0955882352941"
+                    Point2="0,27.0955882352941"
+                    Point3="-4,27.0955882352941" />
                   <mssgle:LineSegment
-                    End="-101.333333333333,24.264705882353" />
+                    End="-130.333333333333,27.0955882352941" />
                   <mssgle:CubicBezierSegment
-                    Point1="-101.333333333333,24.264705882353"
-                    Point2="-105.333333333333,24.264705882353"
-                    Point3="-105.333333333333,28.264705882353" />
+                    Point1="-130.333333333333,27.0955882352941"
+                    Point2="-134.333333333333,27.0955882352941"
+                    Point3="-134.333333333333,31.0955882352941" />
                   <mssgle:LineSegment
-                    End="-105.333333333333,52.5000000000001" />
+                    End="-134.333333333333,59.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-127.723053385417,29.264705882353,150.1127734375,11.609375"
+              BoundingBox="-142.223053385417,32.0955882352941,150.1127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[Derived Column Output2]"
-          TopLeft="240,659.5">
+          TopLeft="539,428.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,60"
+              EndConnector="-8,28"
               Start="0,0"
-              End="0,52.5">
+              End="-8,20.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.5" />
+                    End="0,10" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10"
+                    Point2="0,14"
+                    Point3="-4,14" />
+                  <mssgle:LineSegment
+                    End="-4,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4,14"
+                    Point2="-8,14"
+                    Point3="-8,18" />
+                  <mssgle:LineSegment
+                    End="-8,20.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3578,30 +3537,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[Derived Column Output1]"
-          TopLeft="100,353.5">
+          TopLeft="420,170.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-8,60"
+              EndConnector="16,34"
               Start="0,0"
-              End="-8,52.5">
+              End="16,26.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26" />
+                    End="0,13" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,26"
-                    Point2="0,30"
-                    Point3="-4,30" />
+                    Point1="0,13"
+                    Point2="0,17"
+                    Point3="4,17" />
                   <mssgle:LineSegment
-                    End="-4,30" />
+                    End="12,17" />
                   <mssgle:CubicBezierSegment
-                    Point1="-4,30"
-                    Point2="-8,30"
-                    Point3="-8,34" />
+                    Point1="12,17"
+                    Point2="16,17"
+                    Point3="16,21" />
                   <mssgle:LineSegment
-                    End="-8,52.5" />
+                    End="16,26.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3612,18 +3571,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[Derived Column Output]"
-          TopLeft="240,149.5">
+          TopLeft="404.5,39.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,60"
+              EndConnector="76.5,0"
               Start="0,0"
-              End="0,52.5">
+              End="69,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.5" />
+                    End="69,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3634,18 +3593,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[Union All Output 1]"
-          TopLeft="240,557.5">
+          TopLeft="633,336.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,60"
+              EndConnector="-94,50"
               Start="0,0"
-              End="0,52.5">
+              End="-94,42.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.5" />
+                    End="0,21" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21"
+                    Point2="0,25"
+                    Point3="-4,25" />
+                  <mssgle:LineSegment
+                    End="-90,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-90,25"
+                    Point2="-94,25"
+                    Point3="-94,29" />
+                  <mssgle:LineSegment
+                    End="-94,42.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3656,18 +3627,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[OLE DB Source Output]"
-          TopLeft="240,47.5">
+          TopLeft="191.5,39">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,60"
+              EndConnector="25,0"
               Start="0,0"
-              End="0,52.5">
+              End="17.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.5" />
+                    End="17.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3678,30 +3649,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[OLE DB Command Output]"
-          TopLeft="92,455.5">
+          TopLeft="436,246.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="127.333333333333,59.9999999999999"
+              EndConnector="176.333333333333,48"
               Start="0,0"
-              End="127.333333333333,52.4999999999999">
+              End="176.333333333333,40.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.568862275449" />
+                    End="0,24.4550898203593" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,31.568862275449"
-                    Point2="0,35.568862275449"
-                    Point3="4,35.568862275449" />
+                    Point1="0,24.4550898203593"
+                    Point2="0,28.4550898203593"
+                    Point3="4,28.4550898203593" />
                   <mssgle:LineSegment
-                    End="123.333333333333,35.568862275449" />
+                    End="172.333333333333,28.4550898203593" />
                   <mssgle:CubicBezierSegment
-                    Point1="123.333333333333,35.568862275449"
-                    Point2="127.333333333333,35.568862275449"
-                    Point3="127.333333333333,39.568862275449" />
+                    Point1="172.333333333333,28.4550898203593"
+                    Point2="176.333333333333,28.4550898203593"
+                    Point3="176.333333333333,32.4550898203593" />
                   <mssgle:LineSegment
-                    End="127.333333333333,52.4999999999999" />
+                    End="176.333333333333,40.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3712,37 +3683,25 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\LoadWeatherDataToDW.Paths[New Output]"
-          TopLeft="274.666666666667,251.5">
+          TopLeft="648.166666666667,61.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-14,264"
+              EndConnector="0,233"
               Start="0,0"
-              End="-14,256.5">
+              End="0,225.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,127.240755957272" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,127.240755957272"
-                    Point2="0,131.240755957272"
-                    Point3="-4,131.240755957272" />
-                  <mssgle:LineSegment
-                    End="-10,131.240755957272" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-10,131.240755957272"
-                    Point2="-14,131.240755957272"
-                    Point3="-14,135.240755957272" />
-                  <mssgle:LineSegment
-                    End="-14,256.5" />
+                    End="0,225.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-34.09138671875,136.240755957272,54.1827734375,11.43359375"
+              BoundingBox="-27.09138671875,107.033203125,54.1827734375,11.43359375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
